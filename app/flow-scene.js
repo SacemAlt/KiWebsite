@@ -14,11 +14,11 @@ const icons=[
   'M12 3a9 9 0 0 0-7.8 13.5L3 21l4.5-1.2A9 9 0 1 0 12 3ZM8.5 12h.01M12 12h.01M15.5 12h.01',
   'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 13h8M8 17h5',
   'M3 3v16a2 2 0 0 0 2 2h16M8 17v-3M13 17V9M18 17V5',
-  'M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z',
+  'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
   'M12 3a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4 21v-1a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1',
   'M4 4h5l2.5 3H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z'
 ]
-const BEAT=2.4
+const BEAT=3.4
 
 // The cube stands on the floor. Tasks drop in through the top and leave through the right side onto the belt.
 const CUBE=2.4,HALF=CUBE/2,EDGE=.28,FLAT=HALF-EDGE
@@ -104,7 +104,7 @@ function relief(path,size,weight){
     const el=probe();el.setAttribute('d',sub)
     const length=el.getTotalLength(),steps=Math.max(1,Math.round(length/.3)),raw=[]
     for(let i=0;i<=steps;i++){const q=el.getPointAtLength(length*i/steps);raw.push(new Vector3((q.x-12)*k,(12-q.y)*k,0))}
-    const dots=raw.filter((q,i)=>!i||i===raw.length-1||q.clone().sub(raw[i-1]).normalize().dot(raw[i+1].clone().sub(q).normalize())<.99985)
+    const dots=raw.filter((q,i)=>!i||i===raw.length-1||q.clone().sub(raw[i-1]).normalize().dot(raw[i+1].clone().sub(q).normalize())<.99999)
     dots.forEach((q,i)=>{
       parts.push(new SphereGeometry(weight,12,8).translate(q.x,q.y,0))
       const next=dots[i+1]
@@ -188,20 +188,22 @@ export async function createFlow(canvas){
 
   // Cube
   const inside=new MeshBasicMaterial({vertexColors:true,side:BackSide})
-  add(scene,shell(),satin)
+  const cube=new Group()
+  scene.add(cube)
+  add(cube,shell(),satin)
   const chamber=shade(new BoxGeometry(CUBE-.3,CUBE-.3,CUBE-.3,1,8,1),.45)
-  add(scene,chamber,inside,0,0,0,false)
+  add(cube,chamber,inside,0,0,0,false)
   // Each opening: a slim steel lip, then a wall lit by the light inside
   const wall=new MeshBasicMaterial({vertexColors:true})
   for(const [w,h,x,y,rx,ry] of [[DOOR.w,DOOR.h,1,DOOR.y,0,Math.PI/2],[HATCH.w,HATCH.h,0,0,-Math.PI/2,0]])
     for(const [lip,inner,depth,material] of [[.04,.004,.04,steel],[.06,.002,.15,wall]]){
       const at=HALF-depth+(material===steel?.018:-.02)
-      add(scene,shade(sleeve(w,h,lip,inner,depth),.3,'z',true),material,x?at:0,x?y:at,0,false).rotation.set(rx,ry,0)
+      add(cube,shade(sleeve(w,h,lip,inner,depth),.3,'z',true),material,x?at:0,x?y:at,0,false).rotation.set(rx,ry,0)
     }
 
   // Front: a glass plate with the lettering lit from behind
   const front=new ExtrudeGeometry(rounded(1.8,1.8,.2),{depth:.012,bevelThickness:.012,bevelSize:.012,bevelSegments:4,curveSegments:24})
-  add(scene,front,glass,0,0,HALF-.004,false)
+  add(cube,front,glass,0,0,HALF-.004,false)
   const lettering=(c,w,blur,color)=>{
     const spark=(x,y,r)=>{
       const k=r*.14
@@ -215,7 +217,7 @@ export async function createFlow(canvas){
     c.fillText('AI',w*.47,w*.7)
     spark(w*.79,w*.29,w*.085)
   }
-  const sign=(map,z)=>add(scene,new PlaneGeometry(1.8,1.8),new MeshBasicMaterial({map,transparent:true,depthWrite:false}),0,0,HALF+.02+z,false).material
+  const sign=(map,z)=>add(cube,new PlaneGeometry(1.8,1.8),new MeshBasicMaterial({map,transparent:true,depthWrite:false}),0,0,HALF+.02+z,false).material
   const aura=sign(paint(1024,1024,(c,w)=>{lettering(c,w,150,'#b6f23a');lettering(c,w,60,'#b6f23a')}),.002)
   const letters=sign(paint(1024,1024,(c,w)=>lettering(c,w,0,'#fff')),.004)
 
@@ -280,17 +282,17 @@ export async function createFlow(canvas){
   const pointer={x:0,y:0,tx:0,ty:0},dim=new Color('#7fb32b'),hot=new Color('#bdf047')
   function pose(time){
     const beat=Math.floor(time/BEAT),u=time/BEAT-beat,n=stops.length
-    const advance=inOut(span(u,.44,.8)) // starts before the next task comes out, so the two never touch
+    const advance=inOut(span(u,.61,.85)) // starts before the next task comes out, so the two never touch
     tasks.forEach(({group,skin,mark,badge,under},i)=>{
       const at=((beat-i)%n+n)%n,from=stops[at],to=stops[(at+1)%n]
       group.visible=at!==n-1;under.visible=false
       if(!group.visible)return
       const done=at>GATE
-      let t=done?advance:inOut(span(u,.2+(GATE-1-at)*.05,.7+(GATE-1-at)*.05)),x=mix(from.p[0],to.p[0],t),y=mix(from.p[1],to.p[1],t),turn=done?1:0
+      let t=done?advance:inOut(span(u,.24+(GATE-1-at)*.05,.62+(GATE-1-at)*.05)),x=mix(from.p[0],to.p[0],t),y=mix(from.p[1],to.p[1],t),turn=done?1:0
       if(at===GATE){
-        const drop=inOut(span(u,.02,.36))
-        x=mix(0,to.p[0],inOut(span(u,.5,.86)));y=mix(from.p[1],to.p[1],drop)
-        t=1;turn=inOut(span(u,.3,.5))
+        const drop=inOut(span(u,.02,.24))
+        x=mix(0,to.p[0],inOut(span(u,.65,.89)));y=mix(from.p[1],to.p[1],drop)
+        t=1;turn=inOut(span(u,.3,.55))
       }else if(!done)y+=Math.sin(t*Math.PI)*.12
       const float=at<GATE-1?1:at===GATE-1?1-t:0
       group.position.set(x,y+Math.sin(time*1.1+i*2.1)*.055*float,mix(from.p[2],to.p[2],t))
@@ -301,31 +303,56 @@ export async function createFlow(canvas){
       group.scale.setScalar(at?1:Math.max(t,.001))
       skin.color.lerpColors(clay,lime,turn)
       mark.color.lerpColors(clayInk,limeInk,turn)
-      const pop=done?1:at===GATE?outBack(span(u,.82,1)):0
+      const pop=done?1:at===GATE?outBack(span(u,.87,1)):0
       badge.visible=pop>.02;badge.scale.setScalar(Math.max(pop,.02))
       under.visible=x>HALF-.2&&(done||at===GATE);under.position.x=x
     })
     ribs.offset.x=-((beat+advance)*1.23/.13)%1
-    const work=bump(u,.14,.4,.62,1)
+    // The cube at work: it takes the task with a small dip, rocks from edge to edge, then pushes the result out.
+    const p=span(u,.27,.6),swell=Math.sin(p*Math.PI)**1.2,rock=Math.sin(p*Math.PI*8)*swell
+    const dip=bump(u,.17,.23,.23,.32)*.045,brace=bump(u,.57,.64,.64,.71)*.05,push=bump(u,.66,.73,.75,.88)*.028
+    const tall=1-dip-brace+push+Math.abs(rock)*.028,wide=1/Math.sqrt(tall),tilt=rock*.062
+    // Turning about the lower edge that stays on the floor, so the cube never sinks in.
+    cube.rotation.set(0,Math.sin(p*Math.PI*4)*swell*.035,tilt)
+    cube.scale.set(wide,tall,wide)
+    cube.position.set(-Math.sin(tilt)*HALF*tall,(Math.cos(tilt)*tall-1)*HALF+Math.abs(Math.sin(tilt))*FLAT*wide,0)
+    const work=bump(u,.12,.3,.66,.95)*(1-.22*swell*(1-Math.abs(rock)))
     inside.color.lerpColors(dim,hot,work)
     wall.color.copy(inside.color).multiplyScalar(.9)
-    out.intensity=5+work*26;rise.intensity=5+bump(u,0,.2,.4,.9)*16
+    out.intensity=5+work*26;rise.intensity=5+bump(u,0,.14,.24,.6)*16
     aura.opacity=.38+work*.62
     letters.color.set('#dcf79a').lerp(cap.color,work*.7)
   }
 
-  let width=0,height=0
+  let width=0,height=0,ratio=2,frames=0,since=0,last=-1e4,slow=0
   function resize(){
     const w=canvas.clientWidth,h=canvas.clientHeight
     if(!w||!h||w===width&&h===height)return
     width=w;height=h
-    renderer.setPixelRatio(2) // also on 1x screens: smooths the fine edges
+    renderer.setPixelRatio(ratio) // 2 also on 1x screens: smooths the fine edges
     renderer.setSize(w,h,false)
     camera.aspect=w/h;camera.updateProjectionMatrix()
+  }
+  // Slow device: after two slow seconds in a row draw fewer pixels. Returns false if even that is hopeless.
+  function adapt(){
+    const now=performance.now(),paused=now-last>1500
+    last=now
+    if(paused){since=now;frames=slow=0;return true}
+    frames++
+    if(now-since<1000)return true
+    const pace=(now-since)/frames
+    since=now;frames=0
+    slow=pace>24?slow+1:0
+    if(slow<2)return true
+    slow=0
+    if(ratio===1)return pace<70
+    ratio=pace>70?1:ratio-.5;width=0
+    return true
   }
   return {
     point(x,y){pointer.tx=x;pointer.ty=y},
     render(time){
+      const ok=adapt()
       resize()
       pointer.x+=(pointer.tx-pointer.x)*.04;pointer.y+=(pointer.ty-pointer.y)*.04
       const angle=.6+pointer.x*.06
@@ -333,6 +360,7 @@ export async function createFlow(canvas){
       camera.lookAt(.95,.45,0)
       pose(time)
       renderer.render(scene,camera)
+      return ok
     },
     dispose(){
       new Set(trash).forEach(item=>item.dispose())

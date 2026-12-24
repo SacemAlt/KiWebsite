@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 
 // The still image shows this moment, so the live scene takes over without a jump.
-const START=11.98
+const START=13.55
 
 export default function Flow(){
   const stage=useRef(null),canvas=useRef(null)
@@ -11,7 +11,11 @@ export default function Flow(){
     let flow,loading=false,frame=0,cancelled=false,visible=true,time=START,last=0
     const tick=now=>{
       time+=Math.min(.05,(now-(last||now))/1000);last=now
-      flow.render(time)
+      if(!flow.render(time)){
+        // Too slow for live 3D: keep the still image.
+        go(false);flow.dispose();flow=null
+        return
+      }
       frame=requestAnimationFrame(tick)
     }
     const sync=()=>{
