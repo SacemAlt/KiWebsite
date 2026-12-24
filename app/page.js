@@ -1,13 +1,13 @@
 ﻿'use client'
-import {useState} from 'react'
+import {useEffect,useRef,useState} from 'react'
 import Image from 'next/image'
-import {ArrowUpRight,ArrowUp,Play,Menu,X,Plus} from 'lucide-react'
+import {ArrowUpRight,ArrowUp,Play,Plus} from 'lucide-react'
 import Cinema from './machine'
 import Flow from './flow'
 import consult from './consult.png'
 
-function Brand(){
-  return <a className="brand" href="#start">
+function Brand({onClick}){
+  return <a className="brand" href="#start" onClick={onClick}>
     <svg viewBox="0 0 52 42" aria-hidden="true" fill="currentColor">
       {[0,1,2].map(n=><path key={n} transform={'translate('+(-n*4)+' '+(n*12)+')'} d="M9 16C17 -5 35 13 51 0C44 23 25 4 9 16Z"/>)}
     </svg>Flusswerk
@@ -55,15 +55,62 @@ const questions=[
 ]
 
 
+const links=[['beispiele','Beispiele'],['rechner','Zeitersparnis'],['ablauf','So arbeiten wir'],['fragen','Häufige Fragen']]
 function Header(){
-  const [open,toggle]=useState(false)
-  return <header className="wrap">
-    <Brand/>
-    <nav id="nav" className={open?'open':''} onClick={()=>toggle(false)}>
-      <a href="#beispiele">Beispiele</a><a href="#rechner">Zeitersparnis</a><a href="#ablauf">So arbeiten wir</a><a href="#fragen">FAQ</a>
-    </nav>
-    <CTA label="Kontakt aufnehmen"/>
-    <button className="menu" aria-controls="nav" aria-expanded={open} aria-label="Menü" onClick={()=>toggle(!open)}>{open?<X/>:<Menu/>}</button>
+  const [open,toggle]=useState(false),[solid,setSolid]=useState(false),[active,setActive]=useState('')
+  const button=useRef(null)
+  const close=()=>toggle(false)
+  useEffect(()=>{
+    const ends='onscrollend' in window
+    let timer,jumping=false
+    const mark=()=>setActive(links.find(([id])=>{
+      const {top,bottom}=document.getElementById(id).getBoundingClientRect(),line=innerHeight*.35
+      return top<=line&&bottom>line
+    })?.[0]??'')
+    const arrive=()=>{jumping=false;mark()}
+    const scroll=()=>{
+      setSolid(scrollY>8)
+      if(!jumping)return mark()
+      // Older Safari has no scrollend event.
+      if(!ends){clearTimeout(timer);timer=setTimeout(arrive,150)}
+    }
+    // A jump marks its target at once. The sections it passes on the way stay unmarked.
+    const jump=e=>{
+      const id=e.target.closest('a[href^="#"]')?.hash.slice(1)
+      if(!id||e.metaKey||e.ctrlKey||e.shiftKey)return
+      jumping=true;setActive(links.some(([link])=>link===id)?id:'')
+    }
+    scroll()
+    addEventListener('scroll',scroll,{passive:true})
+    addEventListener('scrollend',arrive)
+    document.addEventListener('click',jump)
+    return ()=>{
+      clearTimeout(timer);removeEventListener('scroll',scroll)
+      removeEventListener('scrollend',arrive)
+      document.removeEventListener('click',jump)
+    }
+  },[])
+  useEffect(()=>{
+    if(!open)return
+    const main=document.querySelector('main'),root=document.documentElement,wide=matchMedia('(min-width: 981px)')
+    const key=e=>{if(e.key==='Escape'){close();button.current.focus()}}
+    main.inert=true;root.style.overflow='hidden'
+    addEventListener('keydown',key);wide.addEventListener('change',close)
+    return ()=>{main.inert=false;root.style.overflow='';removeEventListener('keydown',key);wide.removeEventListener('change',close)}
+  },[open])
+  return <header className={'bar'+(solid?' solid':'')+(open?' open':'')}>
+    <div className="wrap">
+      <Brand onClick={close}/>
+      <div className="panel" id="menu">
+        <nav aria-label="Hauptmenü">
+          {links.map(([id,name])=><a key={id} href={'#'+id} aria-current={active===id?'location':undefined} onClick={close}>{name}</a>)}
+        </nav>
+        <div className="invite"><p>Das erste Gespräch ist kostenlos.</p><a className="btn" href="#kontakt" onClick={close}>Erstgespräch anfragen</a></div>
+      </div>
+      <a className="btn" href="#kontakt" onClick={close}>Erstgespräch<span> anfragen</span></a>
+      <button ref={button} className="menu" aria-controls="menu" aria-expanded={open} aria-label={open?'Menü schließen':'Menü öffnen'} onClick={()=>toggle(!open)}><i/></button>
+    </div>
+    <div className="veil" onClick={close}/>
   </header>
 }
 
@@ -84,14 +131,13 @@ function Calculator(){
 }
 
 export default function Home(){
-  return <main id="start">
+  return <><Header/><main id="start">
     <div className="hero">
-      <Header/>
       <section className="pitch wrap">
         <div className="copy">
           <em>KI-Automatisierung für kleine und mittlere Unternehmen</em>
           <h1><span>Prozesse automatisieren.</span><span>Mehr Kapazität für Wachstum.</span></h1>
-          <p>Wir entwickeln individuelle KI-Lösungen, die Ihre Arbeitsabläufe beschleunigen, Kosten senken und Ihre Mitarbeiter entlasten. Von der KI-Beratung bis zur Integration in Ihre bestehenden Systeme erhalten Sie alles aus einer Hand.</p>
+          <p>Wir entwickeln individuelle KI-Lösungen, die Ihre Arbeitsabläufe beschleunigen, Kosten senken und Ihre Mitarbeiter entlasten. Von der <span className="keep">KI-Beratung</span> bis zur Integration in Ihre bestehenden Systeme erhalten Sie alles aus einer Hand.</p>
           <div className="actions"><CTA label="Kostenloses Erstgespräch"/><a className="play" href="#vorfuehrung"><i><Play/></i>Abläufe ansehen</a></div>
         </div>
         <Flow/>
@@ -118,7 +164,7 @@ export default function Home(){
     </section>
     <ContactForm/>
     <footer className="wrap"><Brand/><a href="#start">Nach oben <ArrowUp/></a></footer>
-  </main>
+  </main></>
 }
 
 

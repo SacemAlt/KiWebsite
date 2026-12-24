@@ -1,4 +1,4 @@
-﻿.screen{scroll-margin-top:2vh;background:radial-gradient(ellipse at 82% 40%,#4a574d,transparent 58%),linear-gradient(130deg,#171b18,#1a231f);color:#fff;border-radius:22px;overflow:hidden;margin-top:45px;padding:0 5%;--length:15s;--ease:cubic-bezier(.22,.74,.24,1)}
+﻿.screen{scroll-margin-top:calc(var(--bar) - 4px);background:radial-gradient(ellipse at 82% 40%,#4a574d,transparent 58%),linear-gradient(130deg,#171b18,#1a231f);color:#fff;border-radius:22px;overflow:hidden;margin-top:45px;padding:0 5%;--length:15s;--ease:cubic-bezier(.22,.74,.24,1)}
 .switcher,.controls,.seal,.lookup div,.sum,.compare,.difference{display:flex;align-items:center}
 .switcher{border-bottom:1px solid #ffffff36;gap:4%}
 .switcher button{color:#c1cac4;font-size:clamp(16px,1.3vw,24px);font-weight:500;position:relative;padding-block:26px}
