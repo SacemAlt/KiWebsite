@@ -14,13 +14,10 @@ function Brand(){
   </a>
 }
 function CTA({label='Erstgespräch anfragen'}){return <a className="btn" href="#kontakt">{label}<ArrowUpRight/></a>}
+const programs=[['Outlook','outlook'],['Excel','excel'],['Google Drive','google-drive'],['DATEV','datev'],['Teams','teams']]
 function Programs(){
   return <div className="strip"><div className="wrap programs"><small>Wir verbinden Ihre<br/> gewohnten Programme</small>
-    <b><svg viewBox="0 0 36 32"><rect x="9" width="24" height="30" rx="3" fill="#0878d5"/><path fill="#50bafa" d="M10 8h24v22H10z"/><path fill="#0064bb" d="m9 12 25 17H9z"/><rect y="6" width="21" height="21" rx="2" fill="#0756af"/><circle cx="10.5" cy="16.5" r="5" stroke="white" fill="none" strokeWidth="2.5"/></svg>Outlook</b>
-    <b><svg viewBox="0 0 36 32"><rect x="9" width="24" height="31" rx="2" fill="#185c37"/><path fill="#21a366" d="M10 1h23v15H10z"/><path fill="#33c481" d="M21 0h12v8H21z"/><path fill="#107c41" d="M21 16h12v8H21z"/><rect y="6" width="21" height="21" rx="2" fill="#107c41"/><path d="m7 11 7 11m0-11L7 22" stroke="white" strokeWidth="2.6"/></svg>Excel</b>
-    <b><svg viewBox="0 0 36 32"><path fill="#00ac47" d="M12 1h12L6 31 0 21z"/><path fill="#ffba00" d="M12 1h12l12 20-6 10z"/><path fill="#2684fc" d="M0 21h36l-6 10H6z"/><path fill="#00832d" d="M0 21h12L6 31z"/><path fill="#ea4335" d="M24 21h12l-6 10z"/><path fill="#ff9500" d="M12 1h12l-6 10z"/></svg>Google Drive</b>
-    <b className="datev">DATEV</b>
-    <b><svg viewBox="0 0 36 32"><circle cx="20" cy="6" r="6" fill="#7b83eb"/><circle cx="31" cy="8" r="4" fill="#5059c9"/><rect x="24" y="14" width="12" height="13" rx="5" fill="#5059c9"/><path d="M10 13h19v9a9.5 9.5 0 0 1-19 0Z" fill="#7b83eb"/><rect y="7" width="19" height="19" rx="2" fill="#464eb8"/><path stroke="white" strokeWidth="2" d="M5 12h9m-4.5 0v10"/></svg>Teams</b>
+    {programs.map(([name,file])=><b key={file}><img src={'/logos/'+file+'.svg'} alt=""/>{name}</b>)}
   </div></div>
 }
 function ContactForm(){
