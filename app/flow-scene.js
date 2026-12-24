@@ -282,7 +282,7 @@ export async function createFlow(canvas){
   const pointer={x:0,y:0,tx:0,ty:0},dim=new Color('#7fb32b'),hot=new Color('#bdf047')
   function pose(time){
     const beat=Math.floor(time/BEAT),u=time/BEAT-beat,n=stops.length
-    const advance=inOut(span(u,.61,.85)) // starts before the next task comes out, so the two never touch
+    const advance=inOut(span(u,.65,.89)) // belt and outgoing task share one motion
     tasks.forEach(({group,skin,mark,badge,under},i)=>{
       const at=((beat-i)%n+n)%n,from=stops[at],to=stops[(at+1)%n]
       group.visible=at!==n-1;under.visible=false
@@ -291,7 +291,8 @@ export async function createFlow(canvas){
       let t=done?advance:inOut(span(u,.24+(GATE-1-at)*.05,.62+(GATE-1-at)*.05)),x=mix(from.p[0],to.p[0],t),y=mix(from.p[1],to.p[1],t),turn=done?1:0
       if(at===GATE){
         const drop=inOut(span(u,.02,.24))
-        x=mix(0,to.p[0],inOut(span(u,.65,.89)));y=mix(from.p[1],to.p[1],drop)
+        // While the cube works, the task moves up to the door unseen.
+        x=mix(.6*inOut(span(u,.46,.61)),to.p[0],advance);y=mix(from.p[1],to.p[1],drop)
         t=1;turn=inOut(span(u,.3,.55))
       }else if(!done)y+=Math.sin(t*Math.PI)*.12
       const float=at<GATE-1?1:at===GATE-1?1-t:0
