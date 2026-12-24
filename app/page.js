@@ -3,7 +3,7 @@ import {useState} from 'react'
 import Image from 'next/image'
 import {ArrowUpRight,ArrowUp,Play,Menu,X,Plus} from 'lucide-react'
 import Cinema from './machine'
-import studio from './studio.png'
+import Flow from './flow'
 import consult from './consult.png'
 
 function Brand(){
@@ -86,12 +86,14 @@ function Calculator(){
 export default function Home(){
   return <main id="start">
     <div className="hero">
-      <Image className="photo" src={studio} alt="" fill sizes="100vw" preload placeholder="blur"/>
       <Header/>
       <section className="pitch wrap">
-        <h1><span>Weniger Büroarbeit.</span><span>Mehr Zeit für Kunden.</span></h1>
-        <p>Wir automatisieren Ihre täglichen Aufgaben, vom Angebot bis zur Rechnungsprüfung. Sie behalten Ihre Programme und brauchen keine eigene IT.</p>
-        <div className="actions"><CTA label="Kostenloses Erstgespräch"/><a className="play" href="#vorfuehrung"><i><Play/></i>Abläufe ansehen</a></div>
+        <div className="copy">
+          <h1><span>Weniger Büroarbeit.</span><span>Mehr Zeit für Kunden.</span></h1>
+          <p>Wir automatisieren Ihre täglichen Aufgaben, vom Angebot bis zur Rechnungsprüfung. Sie behalten Ihre Programme und brauchen keine eigene IT.</p>
+          <div className="actions"><CTA label="Kostenloses Erstgespräch"/><a className="play" href="#vorfuehrung"><i><Play/></i>Abläufe ansehen</a></div>
+        </div>
+        <Flow/>
       </section>
       <Programs/>
     </div>

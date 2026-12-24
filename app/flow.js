@@ -1,0 +1,51 @@
+import {useEffect,useRef,useState} from 'react'
+
+// The still image shows this moment, so the live scene takes over without a jump.
+const START=11.98
+
+export default function Flow(){
+  const stage=useRef(null),canvas=useRef(null)
+  const [live,go]=useState(false)
+  useEffect(()=>{
+    const calm=matchMedia('(prefers-reduced-motion: reduce)')
+    let flow,loading=false,frame=0,cancelled=false,visible=true,time=START,last=0
+    const tick=now=>{
+      time+=Math.min(.05,(now-(last||now))/1000);last=now
+      flow.render(time)
+      frame=requestAnimationFrame(tick)
+    }
+    const sync=()=>{
+      cancelAnimationFrame(frame);last=0
+      if(flow&&visible&&!calm.matches)frame=requestAnimationFrame(tick)
+    }
+    const move=e=>flow?.point(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)
+    const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()})
+    async function load(){
+      if(loading||calm.matches)return
+      loading=true
+      try{
+        const {createFlow}=await import('./flow-scene')
+        if(cancelled)return
+        const scene=await createFlow(canvas.current)
+        if(cancelled)return scene.dispose()
+        flow=scene
+        flow.render(time)
+        go(true);sync()
+      }catch(error){console.warn('Animation nicht verfügbar, Standbild bleibt stehen.',error)}
+    }
+    const change=()=>{load();sync()}
+    load()
+    io.observe(stage.current)
+    calm.addEventListener('change',change)
+    addEventListener('pointermove',move,{passive:true})
+    return ()=>{
+      cancelled=true;cancelAnimationFrame(frame);io.disconnect()
+      calm.removeEventListener('change',change);removeEventListener('pointermove',move)
+      flow?.dispose()
+    }
+  },[])
+  return <div ref={stage} className={'flow'+(live?' live':'')} role="img" aria-label="Unsortierte Aufgaben laufen in einen KI-Würfel und kommen geordnet und erledigt wieder heraus.">
+    <img src="/flow.webp" alt="" width="1200" height="1000" fetchPriority="high"/>
+    <canvas ref={canvas}/>
+  </div>
+}
