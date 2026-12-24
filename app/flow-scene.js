@@ -39,14 +39,14 @@ const stops=[
 ]
 const GATE=4
 
-const clamp=x=>Math.min(1,Math.max(0,x))
-const span=(x,a,b)=>clamp((x-a)/(b-a))
-const mix=(a,b,t)=>a+(b-a)*t
-const inOut=x=>x<.5?4*x**3:1-(-2*x+2)**3/2
-const outBack=x=>1+2.2*(x-1)**3+1.2*(x-1)**2
+export const clamp=x=>Math.min(1,Math.max(0,x))
+export const span=(x,a,b)=>clamp((x-a)/(b-a))
+export const mix=(a,b,t)=>a+(b-a)*t
+export const inOut=x=>x<.5?4*x**3:1-(-2*x+2)**3/2
+export const outBack=x=>1+2.2*(x-1)**3+1.2*(x-1)**2
 const bump=(x,a,b,c,d)=>inOut(span(x,a,b))-inOut(span(x,c,d))
 
-function texture(w,h,draw){
+export function texture(w,h,draw){
   const canvas=document.createElement('canvas')
   canvas.width=w;canvas.height=h
   draw(canvas.getContext('2d'),w,h)
@@ -56,7 +56,7 @@ function texture(w,h,draw){
   return map
 }
 
-function rounded(w,h,r){
+export function rounded(w,h,r){
   const s=new Shape(),x=w/2,y=h/2
   s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.absarc(x-r,-y+r,r,-Math.PI/2,0)
   s.lineTo(x,y-r);s.absarc(x-r,y-r,r,0,Math.PI/2)
@@ -98,7 +98,7 @@ function sleeve(w,h,lip,inner,depth){
 
 // Turns outline drawings into raised, round-edged lines.
 const probe=()=>document.createElementNS('http://www.w3.org/2000/svg','path')
-function relief(path,size,weight){
+export function relief(path,size,weight){
   const parts=[],k=size/24,up=new Vector3(0,1,0)
   for(const sub of path.split(/(?=M)/)){
     const el=probe();el.setAttribute('d',sub)
@@ -118,7 +118,7 @@ function relief(path,size,weight){
   return g.scale(1,1,.55)
 }
 // Soft shading along one axis, painted into the geometry.
-function shade(g,low,axis='y',flip=false){
+export function shade(g,low,axis='y',flip=false){
   g.computeBoundingBox()
   const {min,max}=g.boundingBox,p=g.attributes.position,k='xyz'.indexOf(axis),c=new Float32Array(p.count*3)
   for(let i=0;i<p.count;i++){
@@ -130,7 +130,7 @@ function shade(g,low,axis='y',flip=false){
 }
 
 // Photo studio: large panels that fade out towards their edges, so reflections never show a hard border.
-function studio(renderer){
+export function studio(renderer){
   const room=new Scene(),plane=new PlaneGeometry()
   const fade=texture(256,256,(c,w)=>{
     c.fillStyle='#000';c.fillRect(0,0,w,w)

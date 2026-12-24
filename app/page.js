@@ -4,6 +4,9 @@ import Image from 'next/image'
 import {ArrowUpRight,ArrowUp,Play,Plus} from 'lucide-react'
 import Cinema from './machine'
 import Flow from './flow'
+import Offer from './offer'
+import Steps from './steps'
+import Services from './services'
 import consult from './consult.png'
 
 function Brand({onClick}){
@@ -55,7 +58,7 @@ const questions=[
 ]
 
 
-const links=[['beispiele','Beispiele'],['rechner','Zeitersparnis'],['ablauf','So arbeiten wir'],['fragen','Häufige Fragen']]
+const links=[['leistungen','Leistungen'],['arbeitsweise','So arbeiten wir'],['beispiele','Beispiele'],['rechner','Zeitersparnis'],['fragen','Häufige Fragen']]
 function Header(){
   const [open,toggle]=useState(false),[solid,setSolid]=useState(false),[active,setActive]=useState('')
   const button=useRef(null)
@@ -144,12 +147,15 @@ export default function Home(){
       </section>
       <Programs/>
     </div>
+    <Offer/>
+    <Steps/>
+    <Services/>
     <Cinema/>
     <Calculator/>
     <section className="wrap block duo" id="ablauf">
       <div className="portrait"><Image src={consult} alt="" fill sizes="(max-width: 860px) 100vw, 45vw" placeholder="blur"/></div>
       <div>
-        <em>So arbeiten wir</em><h2>Sie kennen Ihren Betrieb. Wir übernehmen die Technik.</h2>
+        <em>Zusammenarbeit</em><h2>Sie kennen Ihren Betrieb. Wir übernehmen die Technik.</h2>
         <ol>
           <li><h3>Wir finden den ersten Schritt.</h3><p>Wo tippen Sie Daten doppelt ein? Worauf wartet Ihr Team? Wir gehen einen Arbeitstag mit Ihnen durch und empfehlen den Ablauf, bei dem sich der Einstieg lohnt.</p></li>
           <li><h3>Sie wissen vorab, was es kostet.</h3><p>Wir zeigen, was automatisch laufen kann und wo Sie entscheiden. Im Angebot stehen die einmaligen und die laufenden Kosten.</p></li>

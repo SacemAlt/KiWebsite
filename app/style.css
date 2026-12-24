@@ -1,4 +1,7 @@
 ﻿@import './cinema.css';
+@import './steps.css';
+@import './services.css';
+@import './offer.css';
 *{box-sizing:border-box}
 :root{--ink:#131713;--green:#d5fa79;--soft:#f6f7f2;--line:#d5d9d0;--night:#0f1411;--bar:84px}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
@@ -116,6 +119,9 @@ textarea{min-height:90px;resize:vertical}
 .hint{font-size:15px;margin-bottom:18px}
 footer.wrap{width:100%;padding:36px max(6.5%,(100vw - 1580px)/2);border-top:1px solid #ffffff26}
 footer a{gap:8px}
+@media(min-width:981px) and (max-width:1180px){
+nav{gap:18px;font-size:15px}.bar>.wrap{gap:24px}.bar .wrap>.btn span{display:none}
+}
 @media(max-width:1050px){
 .wrap{width:90%}footer.wrap{padding-inline:5%}.duo,#rechner{gap:5%}.programs small{font-size:14px}.programs b{gap:7px}
 }
