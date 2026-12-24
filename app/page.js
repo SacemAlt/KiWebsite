@@ -89,8 +89,9 @@ export default function Home(){
       <Header/>
       <section className="pitch wrap">
         <div className="copy">
-          <h1><span>Weniger Büroarbeit.</span><span>Mehr Zeit für Kunden.</span></h1>
-          <p>Wir automatisieren Ihre täglichen Aufgaben, vom Angebot bis zur Rechnungsprüfung. Sie behalten Ihre Programme und brauchen keine eigene IT.</p>
+          <em>KI-Automatisierung für kleine und mittlere Unternehmen</em>
+          <h1><span>Prozesse automatisieren.</span><span>Mehr Kapazität für Wachstum.</span></h1>
+          <p>Wir entwickeln individuelle KI-Lösungen, die Ihre Arbeitsabläufe beschleunigen, Kosten senken und Ihre Mitarbeiter entlasten. Von der KI-Beratung bis zur Integration in Ihre bestehenden Systeme erhalten Sie alles aus einer Hand.</p>
           <div className="actions"><CTA label="Kostenloses Erstgespräch"/><a className="play" href="#vorfuehrung"><i><Play/></i>Abläufe ansehen</a></div>
         </div>
         <Flow/>
