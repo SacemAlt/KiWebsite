@@ -3,32 +3,93 @@
 .pk-head h2{margin:0;max-width:11em;text-wrap:balance}
 .pk-head p{max-width:27em;text-wrap:pretty}
 
-.pk-grid{--on:#cdf46c;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(30px,3vw,52px)}
-.pk-card{position:relative;display:flex;flex-direction:column;padding:10px 10px 22px;border-radius:32px;background:#fff;box-shadow:0 0 0 1px #e3e7dd;transition:box-shadow .25s}
-.pk-text{padding:22px 16px 20px}
-.pk-card h3{margin:0;font-size:24px;font-weight:580;line-height:1.2;letter-spacing:-.035em}
-.pk-text p{margin-top:9px;font-size:17px;line-height:1.5;text-wrap:pretty}
-.pk-text .pk-fit{margin-top:12px;font-weight:560;color:var(--ink)}
-.pk-card>button{display:flex;align-items:center;justify-content:center;gap:9px;height:52px;margin:auto 14px 0;border-radius:26px;box-shadow:inset 0 0 0 1.5px #c3cabc;font-size:17px;font-weight:580;letter-spacing:-.02em;transition:background .25s,color .25s,box-shadow .25s}
-.pk-card>button svg{width:19px;height:19px;stroke-width:2.4}
-/* The whole card can be tapped. */
-.pk-card>button:after{content:'';position:absolute;inset:0;border-radius:32px}
-.pk-card>button:focus-visible{border-radius:26px}
+/* Same card as in "Unsere Leistungen": white, no border, same corners and type. */
+#pakete{--on:#cdf46c}
+.pk-shop{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,22vw,340px);gap:20px;margin-top:clamp(30px,3vw,52px)}
+.pk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pk-card{position:relative;display:flex;flex-direction:column;padding:12px;border-radius:24px;background:#fff;transition:box-shadow .25s}
+.pk-text{display:flex;flex-direction:column;flex:1;padding:clamp(20px,1.8vw,30px) clamp(12px,1.4vw,24px) clamp(12px,1.2vw,20px)}
+#pakete .pk-card h3,.pk-info h3{margin:0;font-size:clamp(25px,2vw,34px);line-height:1.12}
+.pk-text p,.pk-info p{margin-top:13px;font-size:clamp(16px,1.18vw,20px);line-height:1.5;color:#474e46;text-wrap:pretty}
+.pk-text .pk-fit{margin-bottom:22px;font-weight:600;color:var(--ink)}
+.pk-act{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-top:auto}
+.pk-act button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;font-size:17px;font-weight:580;letter-spacing:-.02em;white-space:nowrap}
+.pk-act svg{flex:none;width:19px;height:19px;stroke-width:2.4}
+.pk-pick{position:relative;z-index:1;padding:0 24px 0 18px;border-radius:26px;box-shadow:inset 0 0 0 1.5px #c3cabc}
+.pk-pick:focus-visible{border-radius:26px}
+.pk-pick[aria-pressed=true]{background:var(--on);box-shadow:none}
+/* A click anywhere else on the card opens it. */
+.pk-act .pk-open{gap:4px;font-weight:520;color:#474e46}
+.pk-open:after{content:'';position:absolute;inset:0;border-radius:24px}
+.pk-open svg{transition:transform .25s}
 .pk-on{box-shadow:0 0 0 3px #a8d63a}
-.pk-on>button{background:var(--on);box-shadow:none}
-@media(hover:hover){.pk-card:not(.pk-on):hover{box-shadow:0 0 0 1px #b9c2b0,0 22px 44px -30px #22301f70}.pk-card:not(.pk-on):hover>button{background:var(--ink);box-shadow:none;color:#fff}}
+@media(hover:hover){
+.pk-card:not(.pk-on):hover{box-shadow:0 24px 50px -32px #22301f80}
+.pk-card:hover .pk-open svg{transform:translateX(4px)}
+.pk-pick:hover{background:var(--ink);box-shadow:none;color:#fff}
+.pk-pick[aria-pressed=true]:hover{background:#c1f64a;color:var(--ink)}
+}
+/* The last card uses the full row. */
+@media(min-width:641px){
+.pk-card:last-child{grid-column:1/-1;flex-direction:row}
+.pk-card:last-child .pk-stage{flex:1;height:auto;min-height:228px}
+.pk-card:last-child .pk-text{flex:1.05;padding-left:clamp(22px,2.4vw,40px)}
+}
 
-.pk-own{grid-column:1/-1;flex-direction:row;align-items:center;gap:20px 48px;padding:34px 36px;background:#d9f593;box-shadow:none}
-.pk-own .pk-text{flex:1;padding:0}
-.pk-own p{max-width:42em;color:#3c4a22}
-.pk-own>button{flex:none;margin:0;padding:0 30px 0 24px;background:var(--ink);box-shadow:none;color:#fff}
-.pk-own.pk-on{box-shadow:0 0 0 3px #86b32a}
-.pk-own.pk-on>button{background:#fff;color:var(--ink)}
-@media(hover:hover){.pk-own:not(.pk-on):hover{box-shadow:none}.pk-own:not(.pk-on):hover>button{background:#2c362e}}
+/* The selection stays next to the cards while scrolling. */
+.pk-side>div{position:sticky;top:calc(var(--bar) + 20px);padding:clamp(22px,1.9vw,32px);border-radius:24px;background:#fff}
+#pakete .pk-side h3{margin:0;font-size:clamp(22px,1.6vw,28px);line-height:1.15}
+.pk-side p{margin-top:12px;font-size:16px;line-height:1.5;color:#474e46;text-wrap:pretty}
+.pk-side ul{list-style:none;margin:14px 0 0;padding:0}
+.pk-side li,.pk-side li+li{display:flex;align-items:center;gap:10px;margin:0;padding:5px 0;border:0;font-size:16px;font-weight:540;letter-spacing:-.025em;animation:pk-in .4s cubic-bezier(.2,.8,.2,1)}
+.pk-side li+li{border-top:1px solid #e3e7dc}
+.pk-side li>svg{flex:none;width:20px;height:20px;padding:4px;border-radius:50%;background:var(--on);stroke-width:3.4}
+.pk-side li span{flex:1;min-width:0}
+.pk-side li button{display:grid;place-items:center;width:44px;height:44px;margin-right:-12px;border-radius:50%;color:#6b7369}
+.pk-side li button svg{width:18px;height:18px}
+@media(hover:hover){.pk-side li button:hover{color:var(--ink);background:#f1f3ed}}
+.pk-side .btn{justify-content:center;gap:10px;width:100%;margin-top:20px;padding:0 16px}
+
+/* More about one workflow. The card grows into this sheet. */
+html:has(.pk-more[open]){overflow:hidden}
+html:has(.pk-more[open]) :is(body,.bar){padding-right:var(--scrollbar,0px)}
+.pk-more{width:min(1040px,100vw - 32px);max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:28px;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.pk-more[open]{view-transition-name:pk-sheet}
+.pk-more::backdrop{background:#0b100ca6;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pk-sheet{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:1fr auto;gap:0 clamp(24px,3.4vw,44px);padding:14px}
+.pk-sheet .pk-stage{grid-row:1/-1;height:auto;min-height:320px;background:#e8f2d2}
+.pk-sheet .pk-quote{justify-content:center}
+.pk-sheet .pk-quote .pk-paper{border-radius:17px}
+.pk-info{padding:clamp(20px,2.4vw,34px) clamp(14px,2vw,28px) 0 0}
+.pk-info h3{padding-right:52px}
+.pk-info p{font-size:17px}
+.pk-info h4{margin:24px 0 14px;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.pk-info ol{list-style:none;margin:0;padding:0}
+.pk-info li,.pk-info li+li{position:relative;display:flex;gap:14px;margin:0;padding:0 0 15px;border:0}
+.pk-info li:last-child{padding:0}
+.pk-info li:not(:last-child):before{content:'';position:absolute;left:18px;top:41px;bottom:4px;width:1px;background:#d5d9d0}
+.pk-info li i{flex:none;display:grid;place-items:center;width:37px;height:37px;border-radius:10px;box-shadow:inset 0 0 0 1px #dfe4d8;font-style:normal;font-size:16px;font-weight:600}
+.pk-info li:last-child i{background:#e6f3c6;box-shadow:none;color:#4d6b12}
+.pk-info li span{font-size:17px;font-weight:560;line-height:1.3;letter-spacing:-.02em}
+.pk-info small{display:block;margin-top:2px;font-size:16px;font-weight:440;line-height:1.4;color:#5a6259}
+.pk-info dl{display:grid;grid-template-columns:2fr 3fr;gap:16px 24px;margin:22px 0 0;padding-top:20px;border-top:1px solid #e3e7dc}
+.pk-info dt{font-size:15px;color:#5a6259}
+.pk-info dd{margin:3px 0 0;font-size:16px;font-weight:540;line-height:1.4;text-wrap:pretty}
+.pk-sheet .pk-act{padding:24px 0 clamp(10px,1.6vw,20px)}
+.pk-sheet .pk-pick{min-width:210px;background:var(--on);box-shadow:none}
+.pk-close{position:absolute;top:18px;right:18px;z-index:2;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#f1f3ed}
+.pk-close:focus-visible{border-radius:50%}
+.pk-close svg{width:21px;height:21px}
+@media(hover:hover){.pk-close:hover{background:#e3e7dc}}
+::view-transition-group(pk-sheet){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.85,.2,1);z-index:2;border-radius:26px;overflow:hidden;background:#fff}
+::view-transition-old(pk-sheet),::view-transition-new(pk-sheet){height:100%;object-fit:cover;object-position:top;animation-duration:.3s}
+::view-transition-old(pk-sheet){animation-duration:.16s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
 
 /* The pictures */
-.pk-stage{container-type:inline-size;height:228px;border-radius:24px;background:#e8f2d2;overflow:hidden;color:var(--ink)}
-.pk-card:nth-child(even) .pk-stage{background:#e9ece4}
+.pk-stage{container-type:inline-size;height:228px;border-radius:15px;background:#e8f2d2;overflow:hidden;color:var(--ink)}
+.pk-card:is(:nth-child(4n+2),:nth-child(4n+3)) .pk-stage{background:#e9ece4}
+.pk-card:last-child .pk-stage{background:#d9f593}
 .pk-view{display:flex;flex-direction:column;justify-content:center;gap:10px;width:min(100%,360px);height:100%;margin:auto;padding:0 22px;font-size:15px;line-height:1.35;letter-spacing:-.015em}
 .pk-view :is(b,span,small){display:block}
 .pk-view b{font-weight:600}
@@ -81,7 +142,7 @@
 .pk-chat svg{width:16px;height:16px}
 
 /* Narrow cards: the pictures get smaller instead of being cut off. */
-@container(max-width:330px){
+@container(max-width:350px){
 .pk-view{padding:0 14px}
 .pk-ring{gap:9px;font-size:14px;white-space:nowrap}
 .pk-ring s:nth-child(n+5){display:none}
@@ -96,7 +157,7 @@
 .pk-chat>div{max-width:92%}
 }
 
-/* Appears with the first choice and stays in sight until the visitor asks. */
+/* Without room at the side, the selection appears at the bottom with the first choice. */
 .pk-bar{position:sticky;bottom:16px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:20px;padding:12px 12px 12px 28px;border-radius:42px;background:var(--night);box-shadow:0 24px 50px -22px #0009;color:#fff;animation:pk-up .45s cubic-bezier(.2,.8,.2,1)}
 .pk-bar p{display:flex;gap:14px;min-width:0;font-size:17px;color:#c5cec3}
 .pk-bar b{flex:none;font-weight:580;color:#fff}
@@ -120,25 +181,39 @@
 @keyframes pk-pop{from{opacity:0;transform:scale(.5)}}
 @keyframes pk-talk{to{transform:scaleY(.35)}}
 
-@media(max-width:1100px){.pk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(min-width:1101px){.pk-bar{display:none}}
+@media(min-width:1101px) and (max-width:1300px){.pk-act{flex-wrap:nowrap;gap:12px}.pk-act button{gap:6px;font-size:16px}.pk-pick{padding:0 17px 0 13px}.pk-act .pk-open{gap:2px}}
+@media(min-width:1820px){#pakete .pk-card h3{font-size:clamp(28px,1.55vw,34px)}.pk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pk-card:nth-child(n) .pk-stage{background:#e8f2d2}.pk-card:nth-child(even) .pk-stage{background:#e9ece4}.pk-card:last-child .pk-stage{background:#d9f593}}
+@media(max-width:1100px){.pk-side{display:none}.pk-shop{grid-template-columns:minmax(0,1fr)}.pk-grid{gap:16px}}
 @media(max-width:980px){.pk-head{grid-template-columns:1fr;gap:18px}}
 @media(max-width:640px){
 .pk-grid{grid-template-columns:minmax(0,1fr);gap:14px}
-.pk-card{padding:8px 8px 14px;border-radius:28px}
-.pk-stage{height:186px;border-radius:21px}
+.pk-card{padding:10px}
+.pk-stage{height:186px}
 .pk-week i,.pk-week b{height:22px}
 .pk-quote .pk-paper{padding-top:13px}
 .pk-quote small{margin-bottom:7px}
 .pk-quote p{padding:6px 0}
 .pk-chat>div{padding:10px 14px;font-size:15px}
 .pk-view{padding:0 16px}
-.pk-text{padding:16px 10px 14px}
-.pk-text p{margin-top:6px;font-size:16px;line-height:1.45}
-.pk-text .pk-fit{margin-top:8px}
-.pk-card h3{font-size:22px}
-.pk-card>button{height:48px;margin-inline:6px}
-.pk-own{flex-direction:column;align-items:stretch;padding:26px 20px 20px}
-.pk-own>button{margin:0}
+.pk-text{padding:18px 10px 8px}
+.pk-text p{margin-top:8px}
+.pk-text .pk-fit{margin-bottom:16px}
+.pk-act{flex-wrap:nowrap;justify-content:space-between;gap:10px}
+.pk-act button{gap:7px;font-size:min(16px,4.2vw)}
+.pk-pick{padding:0 18px 0 14px}
+.pk-act .pk-open{gap:2px}
+.pk-more{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
+.pk-sheet{display:block;padding:10px 10px 0}
+.pk-sheet .pk-stage{min-height:0;height:180px}
+.pk-info{padding:20px 10px 0}
+.pk-info h3{padding:0}
+.pk-info dl{grid-template-columns:1fr}
+.pk-close{top:16px;right:16px;width:44px;height:44px;box-shadow:0 0 0 3px #fff}
+.pk-sheet .pk-quote{justify-content:flex-end}
+.pk-sheet .pk-quote .pk-paper{border-radius:17px 17px 0 0}
+.pk-sheet .pk-act{position:sticky;bottom:0;margin:0 -10px;padding:14px 20px 16px;background:linear-gradient(#fff0,#fff 14px)}
+.pk-sheet .pk-pick{width:100%}
 .pk-bar{bottom:10px;padding:8px 8px 8px 20px}
 .pk-bar span{display:none}
 .pk-bar .btn{width:auto;height:52px;padding:0 min(20px,4.6vw);gap:8px;font-size:min(16px,4.2vw)}
