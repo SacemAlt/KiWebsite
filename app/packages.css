@@ -26,15 +26,14 @@
 @media(hover:hover){
 .pk-card:not(.pk-on):hover{box-shadow:0 24px 50px -32px #22301f80}
 .pk-card:hover .pk-open svg{transform:translateX(4px)}
-.pk-pick:hover{background:var(--ink);box-shadow:none;color:#fff}
-.pk-pick[aria-pressed=true]:hover{background:#c1f64a;color:var(--ink)}
+.pk-pick:hover{background:#f1f3ed}
+.pk-pick[aria-pressed=true]:hover{background:#c1f64a}
 }
-/* The last card uses the full row. */
-@media(min-width:641px){
-.pk-card:last-child{grid-column:1/-1;flex-direction:row}
-.pk-card:last-child .pk-stage{flex:1;height:auto;min-height:228px}
-.pk-card:last-child .pk-text{flex:1.05;padding-left:clamp(22px,2.4vw,40px)}
-}
+/* Fills the last row next to the last card. */
+.pk-ask{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(24px,2.7vw,48px);border-radius:24px;box-shadow:inset 0 0 0 1px #dde1d7}
+#pakete .pk-ask h3{margin:0;max-width:11em;font-size:clamp(25px,2vw,34px);line-height:1.12;text-wrap:balance}
+.pk-ask p{max-width:26em;margin:13px 0 24px;font-size:clamp(16px,1.18vw,20px);line-height:1.5;color:#474e46;text-wrap:pretty}
+.pk-ask .btn{gap:12px}
 
 /* The selection stays next to the cards while scrolling. */
 .pk-side>div{position:sticky;top:calc(var(--bar) + 20px);padding:clamp(22px,1.9vw,32px);border-radius:24px;background:#fff}
@@ -53,14 +52,21 @@
 /* More about one workflow. The card grows into this sheet. */
 html:has(.pk-more[open]){overflow:hidden}
 html:has(.pk-more[open]) :is(body,.bar){padding-right:var(--scrollbar,0px)}
-.pk-more{width:min(1040px,100vw - 32px);max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:28px;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
-.pk-more[open]{view-transition-name:pk-sheet}
-.pk-more::backdrop{background:#0b100ca6;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.pk-sheet{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:1fr auto;gap:0 clamp(24px,3.4vw,44px);padding:14px}
-.pk-sheet .pk-stage{grid-row:1/-1;height:auto;min-height:320px;background:#e8f2d2}
-.pk-sheet .pk-quote{justify-content:center}
-.pk-sheet .pk-quote .pk-paper{border-radius:17px}
-.pk-info{padding:clamp(20px,2.4vw,34px) clamp(14px,2vw,28px) 0 0}
+.pk-more{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--ink);overflow:hidden;overflow:clip}
+.pk-more::backdrop{background:none}
+.pk-dim{position:absolute;inset:0;background:#0b100cb3}
+/* The sheet only gets the room below the header, so it can never cover it. */
+.pk-frame{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:calc(var(--bar) + 16px) 16px 16px}
+.pk-sheet{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:1fr auto;gap:0 clamp(24px,3.4vw,44px);width:min(1040px,100%);padding:14px}
+.pk-back{position:absolute;inset:0;border-radius:28px;background:#fff;clip-path:inset(-3px round 27px)}
+.pk-scroll{display:contents}
+.pk-sheet .pk-stage{position:relative;display:grid;place-content:center;grid-row:1/-1;height:auto;min-height:320px;background:#e8f2d2}
+.pk-same{position:relative;container-type:inline-size;width:var(--fit-w);height:var(--fit-h);scale:var(--grow,1)}
+/* On the card the picture can be wider than in the sheet. On the way it is cut to size by clip-path only. */
+.pk-moving .pk-stage{overflow:visible}
+.pk-moving .pk-stage:before{content:'';position:absolute;inset:-300px;background:inherit}
+.pk-ghost{position:fixed!important;margin:0!important;pointer-events:none;animation:none!important}
+.pk-info{position:relative;padding:clamp(20px,2.4vw,34px) clamp(14px,2vw,28px) 0 0}
 .pk-info h3{padding-right:52px}
 .pk-info p{font-size:17px}
 .pk-info h4{margin:24px 0 14px;font-size:17px;font-weight:600;letter-spacing:-.02em}
@@ -75,21 +81,16 @@ html:has(.pk-more[open]) :is(body,.bar){padding-right:var(--scrollbar,0px)}
 .pk-info dl{display:grid;grid-template-columns:2fr 3fr;gap:16px 24px;margin:22px 0 0;padding-top:20px;border-top:1px solid #e3e7dc}
 .pk-info dt{font-size:15px;color:#5a6259}
 .pk-info dd{margin:3px 0 0;font-size:16px;font-weight:540;line-height:1.4;text-wrap:pretty}
-.pk-sheet .pk-act{padding:24px 0 clamp(10px,1.6vw,20px)}
-.pk-sheet .pk-pick{min-width:210px;background:var(--on);box-shadow:none}
+.pk-sheet>.pk-act{position:relative;padding:24px 0 clamp(10px,1.6vw,20px)}
+.pk-sheet>.pk-act .pk-pick{min-width:190px}
 .pk-close{position:absolute;top:18px;right:18px;z-index:2;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#f1f3ed}
 .pk-close:focus-visible{border-radius:50%}
 .pk-close svg{width:21px;height:21px}
 @media(hover:hover){.pk-close:hover{background:#e3e7dc}}
-::view-transition-group(pk-sheet){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.85,.2,1);z-index:2;border-radius:26px;overflow:hidden;background:#fff}
-::view-transition-old(pk-sheet),::view-transition-new(pk-sheet){height:100%;object-fit:cover;object-position:top;animation-duration:.3s}
-::view-transition-old(pk-sheet){animation-duration:.16s}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
 
 /* The pictures */
 .pk-stage{container-type:inline-size;height:228px;border-radius:15px;background:#e8f2d2;overflow:hidden;color:var(--ink)}
 .pk-card:is(:nth-child(4n+2),:nth-child(4n+3)) .pk-stage{background:#e9ece4}
-.pk-card:last-child .pk-stage{background:#d9f593}
 .pk-view{display:flex;flex-direction:column;justify-content:center;gap:10px;width:min(100%,360px);height:100%;margin:auto;padding:0 22px;font-size:15px;line-height:1.35;letter-spacing:-.015em}
 .pk-view :is(b,span,small){display:block}
 .pk-view b{font-weight:600}
@@ -115,16 +116,16 @@ html:has(.pk-more[open]) :is(body,.bar){padding-right:var(--scrollbar,0px)}
 .pk-week .pk-paper{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:13px}
 .pk-week .pk-paper div{display:grid;gap:6px;text-align:center}
 .pk-week i,.pk-week b{height:26px;border-radius:8px;background:#f0f2ec}
+.pk-week i{font-style:normal}
 .pk-week .busy{background:#cfd6c8}
 .pk-week b{display:grid!important;place-items:center;background:var(--on);font-size:14px;letter-spacing:-.04em;white-space:nowrap}
 .pk-tag{display:flex;align-items:center;gap:8px;width:fit-content;margin:auto;margin-block:0;font-weight:560}
 .pk-tag svg{width:19px;height:19px;padding:3px;border-radius:50%;background:var(--ink);color:var(--on);stroke-width:3.4}
 
-.pk-quote{justify-content:flex-end}
-.pk-quote .pk-paper{padding:18px 20px 16px;border-radius:17px 17px 0 0}
+.pk-quote .pk-paper{position:relative;padding:14px 20px 9px}
 .pk-quote .pk-paper>b{font-size:20px;letter-spacing:-.035em}
-.pk-quote p{display:flex;justify-content:space-between;margin:0;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35;color:var(--ink)}
-.pk-quote small{margin-bottom:12px}
+.pk-quote p{display:flex;justify-content:space-between;margin:0;padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35;color:var(--ink)}
+.pk-quote small{margin-bottom:10px}
 .pk-quote p:last-child{padding-bottom:4px;font-size:17px}
 
 .pk-bill{flex-direction:row;align-items:center;gap:20px}
@@ -140,6 +141,23 @@ html:has(.pk-more[open]) :is(body,.bar){padding-right:var(--scrollbar,0px)}
 .pk-chat>div:first-child{align-self:flex-end;border-radius:19px 19px 6px 19px;background:var(--night);color:#fff}
 .pk-chat span{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:14px;font-weight:460;color:#4f6b1c}
 .pk-chat svg{width:16px;height:16px}
+
+/* Only seen while the picture plays in the sheet */
+.pk-view [data-show],.pk-view [data-hand],.pk-view [data-scan]{opacity:0}
+.pk-dots{position:absolute;left:16px;bottom:16px;display:flex;gap:5px;text-decoration:none}
+.pk-dots s{width:7px;height:7px;border-radius:50%;background:#9aa394}
+.pk-sheet .pk-dots s{animation:pk-dot .5s ease-in-out infinite alternate}
+.pk-dots s:nth-child(2){animation-delay:-.33s!important}
+.pk-dots s:nth-child(3){animation-delay:-.16s!important}
+@keyframes pk-dot{from{transform:translateY(2px);opacity:.5}to{transform:translateY(-3px)}}
+.pk-chat>div{position:relative}
+.pk-chat strong{display:block;font-weight:inherit}
+.pk-mail q{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:var(--ink);color:var(--on);quotes:none}
+.pk-mail q svg{width:18px;height:18px;stroke-width:3}
+.pk-hand{position:absolute;left:58%;top:52%;width:30px;height:30px;fill:var(--ink);stroke:#fff;stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 3px 5px #0003)}
+.pk-week .pk-paper i{position:relative}
+.pk-week i s{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px #a8d63a}
+.pk-scan{position:absolute;left:0;right:0;top:4px;height:22px;background:linear-gradient(#cdf46c00,#cdf46c99);border-bottom:2px solid #a8d63a}
 
 /* Narrow cards: the pictures get smaller instead of being cut off. */
 @container(max-width:350px){
@@ -165,6 +183,32 @@ html:has(.pk-more[open]) :is(body,.bar){padding-right:var(--scrollbar,0px)}
 .pk-bar .btn{flex:none;gap:14px}
 @keyframes pk-up{from{opacity:0;transform:translateY(24px)}}
 
+/* Small laptops */
+@media(min-width:641px) and (max-height:740px){
+.pk-info{padding-top:20px}
+.pk-info p{margin-top:8px}
+.pk-info h4{margin:16px 0 10px}
+.pk-info li,.pk-info li+li{padding-bottom:9px}
+.pk-info li:not(:last-child):before{top:39px;bottom:2px}
+.pk-info dl{margin-top:14px;padding-top:13px}
+.pk-sheet>.pk-act{padding:14px 0 6px}
+}
+/* Phones and low windows: picture and text scroll, the button stays. */
+@media(max-width:640px),(max-height:620px){
+.pk-frame{padding:calc(var(--bar) + 10px) 10px 10px}
+.pk-sheet{display:flex;flex-direction:column;max-width:560px;max-height:100%;padding:0}
+.pk-scroll{display:block;flex:1;min-height:0;padding:10px;overflow:auto;overscroll-behavior:contain}
+.pk-moving .pk-scroll{overflow:visible}
+/* The upper strip belongs to the close button. */
+.pk-sheet .pk-stage{min-height:0;height:236px;padding-top:44px}
+.pk-info{padding:20px 10px 6px}
+.pk-info h3{padding:0}
+.pk-info dl{grid-template-columns:1fr}
+.pk-close{top:16px;right:16px;width:44px;height:44px;box-shadow:0 0 0 3px #fff}
+.pk-sheet>.pk-act{padding:12px 20px 18px;border-top:1px solid #e3e7dc}
+.pk-sheet>.pk-act .pk-pick{width:100%}
+}
+
 @media(prefers-reduced-motion:no-preference){
 /* What comes in is there from the start, only what the AI adds arrives. No picture is ever empty. */
 [data-play=wait] :is(.pk-view>:nth-child(2),.pk-week b,.pk-quote p){opacity:0}
@@ -183,7 +227,7 @@ html:has(.pk-more[open]) :is(body,.bar){padding-right:var(--scrollbar,0px)}
 
 @media(min-width:1101px){.pk-bar{display:none}}
 @media(min-width:1101px) and (max-width:1300px){.pk-act{flex-wrap:nowrap;gap:12px}.pk-act button{gap:6px;font-size:16px}.pk-pick{padding:0 17px 0 13px}.pk-act .pk-open{gap:2px}}
-@media(min-width:1820px){#pakete .pk-card h3{font-size:clamp(28px,1.55vw,34px)}.pk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pk-card:nth-child(n) .pk-stage{background:#e8f2d2}.pk-card:nth-child(even) .pk-stage{background:#e9ece4}.pk-card:last-child .pk-stage{background:#d9f593}}
+@media(min-width:1820px){.pk-ask{grid-column:span 2}#pakete .pk-card h3{font-size:clamp(28px,1.55vw,34px)}.pk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pk-card:nth-child(n) .pk-stage{background:#e8f2d2}.pk-card:nth-child(even) .pk-stage{background:#e9ece4}}
 @media(max-width:1100px){.pk-side{display:none}.pk-shop{grid-template-columns:minmax(0,1fr)}.pk-grid{gap:16px}}
 @media(max-width:980px){.pk-head{grid-template-columns:1fr;gap:18px}}
 @media(max-width:640px){
@@ -191,9 +235,10 @@ html:has(.pk-more[open]) :is(body,.bar){padding-right:var(--scrollbar,0px)}
 .pk-card{padding:10px}
 .pk-stage{height:186px}
 .pk-week i,.pk-week b{height:22px}
-.pk-quote .pk-paper{padding-top:13px}
-.pk-quote small{margin-bottom:7px}
-.pk-quote p{padding:6px 0}
+.pk-quote .pk-paper{padding:9px 16px 4px}
+.pk-quote .pk-paper>b{font-size:18px}
+.pk-quote small{margin-bottom:6px}
+.pk-quote p{padding:5px 0}
 .pk-chat>div{padding:10px 14px;font-size:15px}
 .pk-view{padding:0 16px}
 .pk-text{padding:18px 10px 8px}
@@ -203,17 +248,6 @@ html:has(.pk-more[open]) :is(body,.bar){padding-right:var(--scrollbar,0px)}
 .pk-act button{gap:7px;font-size:min(16px,4.2vw)}
 .pk-pick{padding:0 18px 0 14px}
 .pk-act .pk-open{gap:2px}
-.pk-more{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
-.pk-sheet{display:block;padding:10px 10px 0}
-.pk-sheet .pk-stage{min-height:0;height:180px}
-.pk-info{padding:20px 10px 0}
-.pk-info h3{padding:0}
-.pk-info dl{grid-template-columns:1fr}
-.pk-close{top:16px;right:16px;width:44px;height:44px;box-shadow:0 0 0 3px #fff}
-.pk-sheet .pk-quote{justify-content:flex-end}
-.pk-sheet .pk-quote .pk-paper{border-radius:17px 17px 0 0}
-.pk-sheet .pk-act{position:sticky;bottom:0;margin:0 -10px;padding:14px 20px 16px;background:linear-gradient(#fff0,#fff 14px)}
-.pk-sheet .pk-pick{width:100%}
 .pk-bar{bottom:10px;padding:8px 8px 8px 20px}
 .pk-bar span{display:none}
 .pk-bar .btn{width:auto;height:52px;padding:0 min(20px,4.6vw);gap:8px;font-size:min(16px,4.2vw)}
