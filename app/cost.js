@@ -83,18 +83,18 @@ export default function Cost(){
       <input type="range" min={min} max={max} step="any" value={value} aria-valuetext={Math.round(value)+unit} style={{'--at':(value-min)/(max-min)}} onChange={event=>change(+event.target.value)} onKeyDown={key}/></label>
   }
   return <section id="kosten" className="block"><div className="wrap">
+    <div className="yr-head">
+      <h2>Was kostet Sie die Arbeit von Hand?</h2>
+      <p>Telefonate, E-Mails, Angebote, Rechnungen: Einzeln sind es nur ein paar Minuten. Übers Jahr kommt viel zusammen.</p>
+    </div>
     <div className={'yr-panel'+(touched?' yr-quick':'')}>
-      <div className="yr-head">
-        <h2>Was kostet Sie die Arbeit von Hand?</h2>
-        <p>Telefonate, E-Mails, Angebote, Rechnungen: Einzeln sind es nur ein paar Minuten. Übers Jahr kommt viel zusammen.</p>
-      </div>
       <div className={'yr-sum'+(counting?'':' yr-wait')} ref={sum}><Amount value={time*WEEKS*pay} live={counting}/><p>im Jahr für Arbeit, die sich ständig wiederholt</p></div>
       <div className="yr-sets">
         {slider('Stunden pro Woche im Team',hours,setHours,1,MOST,'\u00a0Std.')}
         {slider('Kosten pro Arbeitsstunde',wage,setWage,20,90,'\u00a0€')}
       </div>
       <div className={'yr-year'+(filling?'':' yr-wait')} ref={year}>
-        <h3><span key={when}>{when}</span> arbeitet jemand nur dafür.</h3>
+        <h3 className="yr-when"><span key={when}>{when}</span> arbeitet jemand nur dafür.</h3>
         <p>{days.toLocaleString('de-DE')} Arbeitstage mit je {DAY} Stunden</p>
         <Year filled={filling?filled:0}/>
       </div>
