@@ -39,14 +39,14 @@ function ContactForm(){
       set(response.ok?'ok':'error')
     }catch{set('error')}
   }
-  return <section id="kontakt"><div className="wrap block duo"><div><em>Kostenloses Erstgespräch</em><h2>Was kostet Ihr Team jeden Tag Zeit?</h2><p>Erzählen Sie uns von Ihrem Arbeitsalltag. Nach dem Gespräch wissen Sie, womit Sie anfangen können und wie viel Zeit Sie damit voraussichtlich sparen.</p></div>
-  {state==='ok'?<h3 role="status">Vielen Dank! Ihre Anfrage ist eingegangen. Wir melden uns zur Terminabstimmung.</h3>:<form onSubmit={submit}>
+  return <section id="kontakt"><div className="wrap block duo"><div><em>Kostenloses Erstgespräch</em><h2>Lassen Sie uns über Ihren Betrieb sprechen.</h2><p>Sie erzählen uns, welche Arbeit bei Ihnen zu viel Zeit kostet. Wir zeigen Ihnen, wo KI Sie entlasten kann und womit Sie am besten anfangen.</p></div>
+  {state==='ok'?<h3 role="status">Vielen Dank für Ihre Anfrage. Wir schicken Ihnen einen Terminvorschlag per E-Mail.</h3>:<form onSubmit={submit}>
     <label>Ihr Name<input name="name" required maxLength={100} autoComplete="name"/></label>
     <label>Ihre E-Mail-Adresse<input name="email" type="email" required maxLength={254} autoComplete="email"/></label>
-    <label>Wann passt es Ihnen? <span>(optional)</span><input name="zeit" maxLength={150} placeholder="Zum Beispiel dienstags ab 10 Uhr"/></label>
-    <label>Was würden Sie gern vereinfachen? <span>(optional)</span><textarea placeholder="Zum Beispiel Aufträge in drei Listen eintragen" name="aufgabe" maxLength={1000}/></label>
-    <p className="hint">Wir schicken Ihnen einen Terminvorschlag per E-Mail.</p><button className="btn" disabled={state==='busy'}>{state==='busy'?'Wird gesendet …':'Erstgespräch anfragen'}<ArrowUpRight/></button>
-    {state==='error'&&<p role="alert">Das hat leider nicht geklappt. Bitte prüfen Sie Ihre Angaben und versuchen Sie es erneut.</p>}
+    <label>Wann passt Ihnen ein Gespräch? <span>(optional)</span><input name="zeit" maxLength={150} placeholder="Zum Beispiel dienstags ab 10 Uhr"/></label>
+    <label>Was soll die KI für Sie übernehmen? <span>(optional)</span><textarea placeholder="Zum Beispiel Angebote schreiben oder Anrufe annehmen" name="aufgabe" maxLength={1000}/></label>
+    <p className="hint">Kostenlos und unverbindlich. Wir schicken Ihnen einen Terminvorschlag per E-Mail.</p><button className="btn" disabled={state==='busy'}>{state==='busy'?'Wird gesendet …':'Erstgespräch anfragen'}<ArrowUpRight/></button>
+    {state==='error'&&<p role="alert">Ihre Anfrage konnte nicht gesendet werden. Bitte prüfen Sie Ihre Angaben und versuchen Sie es noch einmal.</p>}
   </form>}</div></section>
 }
 

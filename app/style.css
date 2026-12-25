@@ -110,6 +110,7 @@ li p{font-size:17px}
 #ablauf .btn:hover{color:var(--green)}
 #kontakt,footer{background:#141915;color:white}
 #kontakt p,form span{color:#c3cbc0}
+#kontakt .duo{align-items:start}
 #kontakt em:before{background:var(--green)}
 #kontakt input,textarea{background:#ffffff08;border-color:#ffffff47}
 #kontakt input::placeholder,textarea::placeholder{color:#adb3aa}
