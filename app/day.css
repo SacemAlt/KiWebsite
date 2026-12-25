@@ -5,8 +5,9 @@
 .dy-head p{max-width:40em;margin-top:clamp(12px,1.1vw,18px);text-wrap:pretty}
 
 /* The day hangs on one measure: --hour is the height of an hour. It follows the window, so the card fits on a laptop screen. */
-.dy-card{--hour:clamp(33px,5.1vh,46px);--ease:cubic-bezier(.3,.9,.25,1);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,6vw,110px);padding:clamp(26px,min(3.4vw,5vh),64px) clamp(36px,4.2vw,80px);border-radius:clamp(28px,2.8vw,48px);background:#fff}
-.dy-side{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:28px}
+.dy-card{--hour:clamp(33px,5.1vh,46px);--ease:cubic-bezier(.3,.9,.25,1);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,92px);padding:clamp(26px,min(3.4vw,5vh),64px) clamp(36px,4.2vw,80px);border-radius:clamp(28px,2.8vw,48px);background:#fff}
+/* One block with fixed steps. It starts level with the first line of the calendar, the free space is below. */
+.dy-side{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(36px,3.8vw,66px);padding-top:9px}
 
 .dy-switch{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:32px;background:#eef0ea}
 .dy-switch:before{content:'';position:absolute;inset:5px 50% 5px 5px;border-radius:27px;background:var(--ink);transition:transform .55s var(--ease),background .15s .1s}
@@ -21,8 +22,9 @@
 .dy-says>div{grid-area:1/1;transition:opacity .4s .12s,transform .7s .12s var(--ease),visibility 0s .12s}
 .dy-says>div[aria-hidden=true]{opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .14s,transform 0s .14s,visibility 0s .14s}
 .dy-says h3 span{display:block}
-#arbeitstag .dy-says h3{font-size:clamp(34px,min(3.7vw,7vh),66px);line-height:1.04}
-.dy-says p{max-width:25em;margin-top:clamp(12px,1.3vw,20px);text-wrap:pretty}
+/* Small enough that the longer sentence keeps to one line, so both days take the same height. */
+#arbeitstag .dy-says h3{font-size:clamp(23px,2.8vw,52px);line-height:1.08}
+.dy-says p{max-width:29em;margin-top:clamp(12px,1.6vw,28px);text-wrap:pretty}
 
 .dy-plan{position:relative;height:calc(13*var(--hour) + 18px);padding-top:9px;font-size:15px;letter-spacing:-.015em}
 .dy-hour{position:absolute;top:calc(var(--from)*var(--hour));left:0;right:0;height:18px;font-size:14px;line-height:18px;color:#666e64;font-variant-numeric:tabular-nums}
@@ -32,18 +34,19 @@
 .dy-blocks>div{position:absolute;left:0;right:0;top:calc(var(--from)*var(--hour) + 2px);height:calc(var(--long)*var(--hour) - 4px);border-radius:11px;overflow:hidden}
 .dy-blocks b{position:absolute;left:15px;top:min(9px,calc((var(--long)*var(--hour) - 4px)/2 - 10px));font-weight:570;line-height:20px;white-space:nowrap}
 .dy-fixed{background:#eef0ea;color:#474e46}
-/* Black is lost time, as in the year above. Lime is what is left of it. */
-.dy-task{--turn:calc(var(--i)*110ms);isolation:isolate;background:var(--ink);color:#fff;transition:top .8s var(--turn) var(--ease),height .8s var(--turn) var(--ease)}
-/* Lime sweeps in from the left and covers the old label. Once it is across, the ground turns lime too, so no black shows at the corners. */
-.dy-task:before{content:'';position:absolute;z-index:1;inset:0;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--turn) var(--ease)}
-.dy-ai .dy-task{background:var(--green);transition:top .8s var(--turn) var(--ease),height .8s var(--turn) var(--ease),background 0s calc(var(--turn) + .6s)}
-.dy-ai .dy-task:before{transform:none}
-.dy-task b{transition:top .8s var(--turn) var(--ease)}
-.dy-task b:last-child{z-index:2;color:var(--ink);opacity:0;transition:opacity .12s var(--turn),top .8s var(--turn) var(--ease)}
-.dy-ai .dy-task b:last-child{opacity:1;transition:opacity .3s calc(var(--turn) + .2s),top .8s var(--turn) var(--ease)}
-/* The time that is won opens up once the tasks have made room. */
-.dy-free{background:#f1fadb;color:#46611a;opacity:0;transform:scaleY(.7);transform-origin:bottom;transition:opacity .25s,transform .25s}
-.dy-ai .dy-free{opacity:1;transform:none;transition:opacity .5s .55s,transform .8s .5s var(--ease)}
+/* Black is lost time, as in the year above. Lime is what is left of it.
+   All blocks move at the same time, so neighbours never overlap. Only the colour runs down the day. */
+.dy-task{--turn:calc(var(--i)*60ms);--move:.8s cubic-bezier(.6,0,.15,1);background:var(--ink);color:#fff;transition:top var(--move),height var(--move),background-color .3s var(--turn)}
+.dy-ai .dy-task{background:var(--green)}
+/* The old label is gone before the new one comes. */
+.dy-task b{opacity:1;transition:opacity .2s calc(var(--turn) + .16s),top var(--move)}
+.dy-task b:last-child{color:var(--ink)}
+.dy-ai .dy-task b:first-child,.dy-card:not(.dy-ai) .dy-task b:last-child{opacity:0;transition:opacity .12s var(--turn),top var(--move)}
+/* The time that is won lies behind the tasks. They uncover it when they shrink and cover it again when they grow. */
+.dy-free{background:#f1fadb;color:#46611a;opacity:0;transition:opacity 0s .8s}
+.dy-ai .dy-free{opacity:1;transition:none}
+.dy-free b{opacity:0;transition:opacity .12s}
+.dy-ai .dy-free b{opacity:1;transition:opacity .4s .5s}
 .dy-free:nth-child(2) b{inset:0;display:grid;place-items:center;font-size:clamp(22px,1.9vw,32px);letter-spacing:-.045em}
 
 /* First view: the day fills up from morning to evening. */
@@ -58,6 +61,7 @@
 .dy-side{display:contents}
 .dy-switch{justify-self:start}
 .dy-side .btn{order:1}
+#arbeitstag .dy-says h3{font-size:34px}
 }
 @media(max-width:640px){
 .dy-card{--hour:34px;gap:24px;padding:22px 20px 24px}

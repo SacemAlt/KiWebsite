@@ -34,7 +34,7 @@ export default function Day(){
   return <section id="arbeitstag" className="block"><div className="wrap">
     <div className="dy-head">
       <h2>So kann Ihr Tag mit KI aussehen.</h2>
-      <p>Derselbe Betrieb, dieselben Aufgaben. Nur dass die KI Ihnen die Vorarbeit abnimmt.</p>
+      <p>Derselbe Betrieb, dieselben Aufgaben. Nur dass die KI Ihnen die Arbeit abnimmt.</p>
     </div>
     <div className={'dy-card'+(ai?' dy-ai':'')+(stage?' dy-'+stage:'')}>
       <div className="dy-side">
