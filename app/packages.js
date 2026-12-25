@@ -205,7 +205,7 @@ export default function Packages(){
   const more=flows[open]
   return <section id="pakete" className="block"><div className="wrap">
     <div className="pk-head">
-      <h2>Fertige KI-Workflows für Ihren Betrieb</h2>
+      <h2>KI-Workflows, startklar für Ihr Unternehmen</h2>
       <p>Wählen Sie aus, was zu Ihnen passt, gerne auch mehrere. Wir richten alles für Sie ein.</p>
     </div>
     <div className="pk-shop">
