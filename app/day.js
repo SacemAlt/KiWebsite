@@ -19,7 +19,7 @@ const free=[[7.75,8.5,'Kaffee mit dem Team'],[12,13,'Mittagspause'],[16.75,20,'F
 const at=([from,to])=>({'--from':from-START,'--long':to-from})
 
 export default function Day(){
-  const day=useRef(null),timer=useRef(0)
+  const day=useRef(null),timer=useRef(null)
   // Without JavaScript, or without motion, the better day is shown from the start.
   const [ai,setAi]=useState(true),[stage,setStage]=useState('')
   useEffect(()=>{
@@ -30,12 +30,14 @@ export default function Day(){
       io.disconnect()
       // The full day builds up, stays for a moment, then the AI takes over.
       setStage('run')
-      timer.current=setTimeout(()=>{setStage('');setAi(true)},3600)
+      // An empty animation as the clock: it stands still with the others while the day is out of view.
+      timer.current=day.current.animate([],3600)
+      timer.current.onfinish=()=>{setStage('');setAi(true)}
     },{threshold:.45})
     io.observe(day.current)
-    return ()=>{io.disconnect();clearTimeout(timer.current)}
+    return ()=>{io.disconnect();timer.current?.cancel()}
   },[])
-  const pick=value=>{clearTimeout(timer.current);setStage('');setAi(value)}
+  const pick=value=>{timer.current?.cancel();setStage('');setAi(value)}
   return <section id="arbeitstag" className="block"><div className="wrap">
     <div className="dy-head">
       <h2>So kann Ihr Tag mit KI aussehen.</h2>

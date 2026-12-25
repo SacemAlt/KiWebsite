@@ -51,7 +51,7 @@ function Amount({value,live}){
         if(place.style.width!==wide)Object.assign(place.style,{width:wide,opacity})
       })
     }
-    cancelAnimationFrame(count.frame)
+    cancelAnimationFrame(count.frame);count.held=null
     // The slow first count ends as soon as someone moves a slider.
     if(count.goal!==undefined&&count.goal!==value)count.intro=false
     count.goal=value
@@ -62,6 +62,7 @@ function Amount({value,live}){
     let last=performance.now()
     // A spring without overshoot. It keeps its speed when the target moves, so dragging a slider never restarts the count.
     const step=now=>{
+      if(count.away){count.held=step;return}
       const time=Math.min(.05,Math.max(0,(now-last)/1000));last=now
       const off=count.amount-value,push=(count.speed+pull*off)*time,fade=Math.exp(-pull*time)
       count.amount=value+(off+push)*fade
@@ -74,7 +75,16 @@ function Amount({value,live}){
     }
     count.frame=requestAnimationFrame(step)
   },[value,live])
-  useEffect(()=>()=>cancelAnimationFrame(run.current?.frame),[])
+  // Out of view the count stands still, back in view it goes on.
+  useEffect(()=>{
+    const count=run.current
+    const io=new IntersectionObserver(([{isIntersecting}])=>{
+      count.away=!isIntersecting
+      if(isIntersecting&&count.held){count.frame=requestAnimationFrame(count.held);count.held=null}
+    })
+    io.observe(number.current)
+    return ()=>{io.disconnect();cancelAnimationFrame(count.frame)}
+  },[])
   return <output><span className="yr-read">{euro(value)} €</span><span className="yr-count" aria-hidden="true"><span ref={number}>{first.map(({sign,width,opacity},i)=><b key={i} style={{width,opacity}}>{sign.trim()}</b>)}</span><span className="yr-euro">€</span></span></output>
 }
 

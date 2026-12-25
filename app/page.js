@@ -9,6 +9,7 @@ import Cost from './cost'
 import Day from './day'
 import Steps from './steps'
 import Faq from './faq'
+import holdOffscreen from './offscreen'
 // Not shown for now, see below: import Services from './services'
 
 function Brand({onClick}){
@@ -109,6 +110,7 @@ function Header(){
 }
 
 export default function Home(){
+  useEffect(holdOffscreen,[])
   return <><Header/><main id="start">
     <div className="hero">
       <section className="pitch wrap">
