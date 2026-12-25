@@ -2,6 +2,7 @@
 @import './steps.css';
 @import './services.css';
 @import './offer.css';
+@import './control.css';
 *{box-sizing:border-box}
 :root{--ink:#131713;--green:#d5fa79;--soft:#f6f7f2;--line:#d5d9d0;--night:#0f1411;--bar:84px}
 html{scroll-behavior:smooth;scroll-padding-top:24px}

@@ -5,6 +5,7 @@ import {ArrowUpRight,ArrowUp,Play,Plus} from 'lucide-react'
 import Cinema from './machine'
 import Flow from './flow'
 import Offer from './offer'
+import Control from './control'
 import Steps from './steps'
 import Services from './services'
 import consult from './consult.png'
@@ -148,6 +149,7 @@ export default function Home(){
       <Programs/>
     </div>
     <Offer/>
+    <Control/>
     <Steps/>
     <Services/>
     <Cinema/>
