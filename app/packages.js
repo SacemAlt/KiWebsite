@@ -84,7 +84,7 @@ const flows=[
   {name:'KI-Wissensassistent',View:Answer,text:'Beantwortet Fragen Ihres Teams aus Ihren eigenen Unterlagen und zeigt, in welchem Dokument die Antwort steht.',fit:'Ihr Team oft nachfragt.',
     steps:[['Ein Mitarbeiter stellt eine Frage','So, wie er sie auch Ihnen stellen würde.'],['Die KI sucht in Ihren Unterlagen','In Verträgen, Preislisten und Anleitungen.'],['Die Antwort ist da','Mit Dokument und Seite zum Nachlesen.']],
     tools:'Teams, SharePoint oder Google Drive',need:'Die Dokumente, aus denen die KI antworten soll'},
-  {name:'Eigene KI-Lösung',View:Idea,text:'Ihre Aufgabe ist nicht dabei? Wir bauen einen Workflow, der genau zu Ihrem Betrieb passt.',fit:'eine Arbeit jede Woche wiederkommt.',label:'So gehen wir vor',
+  {name:'Eigene KI-Lösung',View:Idea,text:'Ihre Aufgabe ist nicht dabei? Erzählen Sie uns davon, wir entwickeln die passende Automatisierung.',fit:'eine Arbeit jede Woche wiederkommt.',label:'So gehen wir vor',
     steps:[['Sie erzählen uns davon','Welche Arbeit kostet Sie jede Woche Zeit?'],['Wir schlagen eine Lösung vor','Sie wissen vorher, was sie kostet und was sie bringt.'],['Wir richten sie ein','Und testen sie mit Ihnen, bis alles läuft.']],
     tools:'Ihren vorhandenen Programmen',need:'Ein Gespräch, in dem Sie uns den Ablauf zeigen'}
 ]

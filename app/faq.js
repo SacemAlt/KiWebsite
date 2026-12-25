@@ -4,7 +4,7 @@ import {ChevronDown} from 'lucide-react'
 // Ordered the way doubts come up before an inquiry: money, time, effort, fit, data, mistakes, customers, afterwards.
 const questions=[
   ['Was kostet eine KI-Automatisierung?','Das hängt davon ab, was die KI übernehmen soll und welche Programme dazugehören. Das Erstgespräch ist kostenlos. Danach bekommen Sie ein Angebot, in dem die einmaligen und die laufenden Kosten stehen. Erst dann entscheiden Sie.'],
-  ['Wie lange dauert es, bis alles läuft?','Ein fertiger KI-Workflow ist schneller eingerichtet als eine eigene Lösung. Wir fangen mit einer Aufgabe an, damit Sie früh etwas davon haben. Den Zeitplan bekommen Sie zusammen mit dem Angebot.'],
+  ['Wie lange dauert es, bis alles läuft?','Das hängt von der Aufgabe ab. Eine einzelne Automatisierung ist schneller eingerichtet als eine Lösung für mehrere Bereiche. Wir fangen mit einer Aufgabe an, damit Sie früh etwas davon haben. Den Zeitplan bekommen Sie zusammen mit dem Angebot.'],
   ['Was müssen wir selbst dafür tun?','Sie zeigen uns, wie die Arbeit heute läuft, und geben uns ein paar Beispiele, etwa alte Angebote oder typische E-Mails. Um die Technik kümmern wir uns. Vorkenntnisse brauchen Sie nicht.'],
   ['Können wir unsere Programme behalten?','In den meisten Fällen ja. Die KI arbeitet mit dem, was Sie schon haben, zum Beispiel Outlook, Excel oder DATEV. Ob Ihre Programme sich verbinden lassen, prüfen wir, bevor Sie etwas beauftragen.'],
   ['Was passiert mit unseren Daten?','Vor dem Start legen wir mit Ihnen fest, welche Daten die KI nutzt, wo sie gespeichert werden und wer darauf zugreifen darf. Dazu schließen wir einen Vertrag zur Auftragsverarbeitung, wie ihn die DSGVO verlangt. Zum Testen reichen Beispieldaten.'],
