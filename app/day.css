@@ -1,0 +1,73 @@
+#arbeitstag{padding-top:0}
+.dy-head{display:grid;grid-template-columns:7fr 5fr;gap:20px;align-items:end;margin-bottom:clamp(24px,min(3vw,4.6vh),52px)}
+.dy-head h2{margin:0;max-width:10em}
+.dy-head p{max-width:27em;text-wrap:pretty}
+
+/* The day hangs on one measure: --hour is the height of an hour. It follows the window, so the card fits on a laptop screen. */
+.dy-card{--hour:clamp(33px,5.1vh,46px);--ease:cubic-bezier(.3,.9,.25,1);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,6vw,110px);padding:clamp(26px,min(3.4vw,5vh),64px) clamp(36px,4.2vw,80px);border-radius:clamp(28px,2.8vw,48px);background:#fff}
+.dy-side{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:28px}
+
+.dy-switch{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:32px;background:#eef0ea}
+.dy-switch:before{content:'';position:absolute;inset:5px 50% 5px 5px;border-radius:27px;background:var(--ink);transition:transform .55s var(--ease),background .15s .1s}
+.dy-ai .dy-switch:before{transform:translateX(100%);background:var(--green)}
+.dy-switch button{position:relative;min-height:50px;padding:0 clamp(22px,2vw,34px);border-radius:27px;font-size:17px;font-weight:580;letter-spacing:-.02em;white-space:nowrap;color:#535b51}
+.dy-switch button:focus-visible{border-radius:27px}
+.dy-switch button[aria-pressed=true]{color:#fff}
+.dy-ai .dy-switch button[aria-pressed=true]{color:var(--ink)}
+
+/* Both sentences share one place, so nothing jumps when they change. */
+.dy-says{display:grid}
+.dy-says>div{grid-area:1/1;transition:opacity .4s .12s,transform .7s .12s var(--ease),visibility 0s .12s}
+.dy-says>div[aria-hidden=true]{opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .14s,transform 0s .14s,visibility 0s .14s}
+.dy-says h3 span{display:block}
+#arbeitstag .dy-says h3{font-size:clamp(34px,min(3.7vw,7vh),66px);line-height:1.04}
+.dy-says p{max-width:25em;margin-top:clamp(12px,1.3vw,20px);text-wrap:pretty}
+
+.dy-plan{position:relative;height:calc(13*var(--hour) + 18px);padding-top:9px;font-size:15px;letter-spacing:-.015em}
+.dy-hour{position:absolute;top:calc(var(--from)*var(--hour));left:0;right:0;height:18px;font-size:14px;line-height:18px;color:#666e64;font-variant-numeric:tabular-nums}
+.dy-hour:after{content:'';position:absolute;left:56px;right:0;top:9px;height:1px;background:#e8ebe3}
+.dy-odd{color:#0000}
+.dy-blocks{position:relative;height:calc(13*var(--hour));margin-left:64px}
+.dy-blocks>div{position:absolute;left:0;right:0;top:calc(var(--from)*var(--hour) + 2px);height:calc(var(--long)*var(--hour) - 4px);border-radius:11px;overflow:hidden}
+.dy-blocks b{position:absolute;left:15px;top:min(9px,calc((var(--long)*var(--hour) - 4px)/2 - 10px));font-weight:570;line-height:20px;white-space:nowrap}
+.dy-fixed{background:#eef0ea;color:#474e46}
+/* Black is lost time, as in the year above. Lime is what is left of it. */
+.dy-task{--turn:calc(var(--i)*110ms);isolation:isolate;background:var(--ink);color:#fff;transition:top .8s var(--turn) var(--ease),height .8s var(--turn) var(--ease)}
+/* Lime sweeps in from the left and covers the old label. Once it is across, the ground turns lime too, so no black shows at the corners. */
+.dy-task:before{content:'';position:absolute;z-index:1;inset:0;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--turn) var(--ease)}
+.dy-ai .dy-task{background:var(--green);transition:top .8s var(--turn) var(--ease),height .8s var(--turn) var(--ease),background 0s calc(var(--turn) + .6s)}
+.dy-ai .dy-task:before{transform:none}
+.dy-task b{transition:top .8s var(--turn) var(--ease)}
+.dy-task b:last-child{z-index:2;color:var(--ink);opacity:0;transition:opacity .12s var(--turn),top .8s var(--turn) var(--ease)}
+.dy-ai .dy-task b:last-child{opacity:1;transition:opacity .3s calc(var(--turn) + .2s),top .8s var(--turn) var(--ease)}
+/* The time that is won opens up once the tasks have made room. */
+.dy-free{background:#f1fadb;color:#46611a;opacity:0;transform:scaleY(.7);transform-origin:bottom;transition:opacity .25s,transform .25s}
+.dy-ai .dy-free{opacity:1;transform:none;transition:opacity .5s .55s,transform .8s .5s var(--ease)}
+.dy-free:nth-child(2) b{inset:0;display:grid;place-items:center;font-size:clamp(22px,1.9vw,32px);letter-spacing:-.045em}
+
+/* First view: the day fills up from morning to evening. */
+.dy-wait :is(.dy-task,.dy-fixed){opacity:0}
+.dy-run :is(.dy-task,.dy-fixed){animation:dy-in .6s calc(var(--from)*.14s + .15s) var(--ease) backwards}
+@keyframes dy-in{from{opacity:0;transform:translateY(-10px)}}
+.dy-wait .dy-says,.dy-wait .dy-says *{transition:none}
+.dy-note{margin-top:18px;font-size:15px;line-height:1.5;color:#626a5f}
+
+@media(max-width:980px){.dy-head{grid-template-columns:1fr;gap:18px}}
+@media(max-width:860px){
+.dy-card{--hour:38px;grid-template-columns:minmax(0,1fr);gap:30px;padding:36px}
+.dy-side{display:contents}
+.dy-switch{justify-self:start}
+.dy-side .btn{order:1}
+}
+@media(max-width:640px){
+.dy-card{--hour:34px;gap:24px;padding:22px 20px 24px}
+.dy-switch{width:100%}
+.dy-side .btn{width:100%;gap:10px}
+#arbeitstag .dy-says h3{font-size:min(7.6vw,31px)}
+.dy-says p{font-size:16px;line-height:1.45}
+.dy-hour:after{left:44px}
+.dy-hour{font-size:13px}
+.dy-blocks{margin-left:50px}
+.dy-blocks b{left:12px}
+}
+@media(prefers-reduced-motion:reduce){.dy-card *,.dy-card *:before{transition:none!important;animation:none!important}}

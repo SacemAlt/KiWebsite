@@ -1,0 +1,31 @@
+#fragen{padding-top:0;scroll-margin-top:var(--bar)}
+#fragen>.wrap{display:grid;grid-template-columns:5fr 8fr;gap:clamp(36px,5vw,96px);align-items:start}
+.fq-head{position:sticky;top:calc(var(--bar) + 32px)}
+.fq-head h2{margin:0 0 20px}
+.fq-head p{max-width:20em;text-wrap:pretty}
+
+.fq-list{padding:clamp(10px,1vw,18px) clamp(28px,3vw,56px);border-radius:clamp(28px,2.8vw,48px);background:#fff}
+.fq-item+.fq-item{border-top:1px solid #e6e9e1}
+#fragen .fq-item h3{margin:0;font-size:clamp(19px,1.45vw,25px);line-height:1.25;letter-spacing:-.04em}
+.fq-item button{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:72px;padding:16px 0;font:inherit;letter-spacing:inherit;text-align:left;color:var(--ink)}
+.fq-item i{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:#eef0ea;transition:background .3s,transform .5s cubic-bezier(.3,.9,.25,1)}
+.fq-item i svg{width:20px;height:20px}
+.fq-item button:hover i{background:#e0e4d9}
+.fq-open button i,.fq-open button:hover i{background:var(--green);transform:rotate(180deg)}
+
+/* The row grows to the height of its text, so opening and closing glide in every browser. */
+.fq-answer{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .5s cubic-bezier(.3,.9,.25,1),opacity .25s,visibility 0s .5s}
+.fq-open .fq-answer{grid-template-rows:1fr;visibility:visible;opacity:1;transition:grid-template-rows .5s cubic-bezier(.3,.9,.25,1),opacity .4s .1s,visibility 0s}
+.fq-answer p{overflow:hidden;min-height:0;max-width:37em;font-size:clamp(17px,1.2vw,20px);line-height:1.55;text-wrap:pretty}
+.fq-answer p:after{content:'';display:block;height:26px}
+
+@media(max-width:980px){
+#fragen>.wrap{grid-template-columns:minmax(0,1fr);gap:32px}
+.fq-head{position:static}
+.fq-head p{max-width:none}
+}
+@media(max-width:640px){
+.fq-list{padding:6px 20px}
+.fq-item button{min-height:68px;gap:14px}
+}
+@media(prefers-reduced-motion:reduce){.fq-item *{transition:none!important}}

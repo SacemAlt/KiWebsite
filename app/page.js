@@ -1,14 +1,16 @@
 ﻿'use client'
 import {useEffect,useRef,useState} from 'react'
 import Image from 'next/image'
-import {ArrowUpRight,ArrowUp,Play,Plus} from 'lucide-react'
+import {ArrowUpRight,ArrowUp,Play} from 'lucide-react'
 import Cinema from './machine'
 import Flow from './flow'
 import Offer from './offer'
 import Control from './control'
 import Packages from './packages'
 import Cost from './cost'
+import Day from './day'
 import Steps from './steps'
+import Faq from './faq'
 import Services from './services'
 import consult from './consult.png'
 
@@ -47,19 +49,6 @@ function ContactForm(){
     {state==='error'&&<p role="alert">Das hat leider nicht geklappt. Bitte prüfen Sie Ihre Angaben und versuchen Sie es erneut.</p>}
   </form>}</div></section>
 }
-
-
-
-
-
-const questions=[
-  ['Ich weiß noch gar nicht, wo ich anfangen soll.','Das ist ein guter Ausgangspunkt. Erzählen Sie uns, welche Aufgaben sich oft wiederholen, wo Sie auf Rückmeldungen warten oder welche Daten Sie mehrfach eingeben. Wir helfen Ihnen bei der Auswahl.'],
-  ['Können wir unsere Programme behalten?','Wir prüfen zuerst, wie Ihre Programme Daten austauschen können. Falls etwas fehlt oder zusätzliche Kosten entstehen, erfahren Sie das vor der Beauftragung.'],
-  ['Was kostet die Automatisierung?','Das erste Gespräch ist kostenlos. Für die Umsetzung kommt es darauf an, wie viele Programme wir verbinden und welche Sonderfälle wir berücksichtigen müssen. Sie erhalten ein Angebot mit den einmaligen und laufenden Kosten.'],
-  ['Was passiert mit unseren Daten?','Wir klären mit Ihnen, welche Daten nötig sind, wo sie verarbeitet werden und wer darauf zugreifen darf. Für den ersten Test können wir Beispieldaten verwenden.'],
-  ['Was passiert, wenn Angaben fehlen?','Wir legen gemeinsam fest, wann der Ablauf stoppt und wen er benachrichtigt. Fehlt etwa ein Preis, bekommt der Vertrieb eine Rückfrage, bevor ein Angebot entsteht.']
-]
-
 
 const links=[['leistungen','Leistungen'],['arbeitsweise','So arbeiten wir'],['beispiele','Beispiele'],['rechner','Zeitersparnis'],['fragen','Häufige Fragen']]
 function Header(){
@@ -151,10 +140,13 @@ export default function Home(){
       <Programs/>
     </div>
     <Offer/>
-    <Control/>
-    <Packages/>
     <Cost/>
+    <Day/>
+    <Packages/>
+    <Control/>
     <Steps/>
+    <Faq/>
+    <ContactForm/>
     <Services/>
     <Cinema/>
     <Calculator/>
@@ -170,11 +162,6 @@ export default function Home(){
         <CTA label="Über meinen Betrieb sprechen"/>
       </div>
     </section>
-    <section className="wrap block duo" id="fragen">
-      <h2>Häufige Fragen</h2>
-      <div>{questions.map(([q,a])=><details key={q}><summary>{q}<Plus/></summary><p>{a}</p></details>)}</div>
-    </section>
-    <ContactForm/>
     <footer className="wrap"><Brand/><a href="#start">Nach oben <ArrowUp/></a></footer>
   </main></>
 }
