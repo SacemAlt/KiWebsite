@@ -1,4 +1,5 @@
-#arbeitsweise,#moeglichkeiten{border-top:1px solid var(--line)}
+#arbeitsweise{padding-top:0;scroll-margin-top:var(--bar)}
+#moeglichkeiten{border-top:1px solid var(--line)}
 /* The list sets the height; the example for the selected step fills the right side. */
 .steps{position:relative;padding-right:57.5%;margin-top:clamp(32px,3.2vw,56px);display:grid;gap:10px;min-height:clamp(600px,46vw,820px)}
 .steps article{display:grid}

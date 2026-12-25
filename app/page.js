@@ -116,7 +116,7 @@ export default function Home(){
           <em>KI-Automatisierung für kleine und mittlere Unternehmen</em>
           <h1><span>Prozesse automatisieren.</span><span>Mehr Kapazität für Wachstum.</span></h1>
           <p>Wir entwickeln individuelle KI-Lösungen, die Ihre Arbeitsabläufe beschleunigen, Kosten senken und Ihre Mitarbeiter entlasten. Von der <span className="keep">KI-Beratung</span> bis zur Integration in Ihre bestehenden Systeme erhalten Sie alles aus einer Hand.</p>
-          <div className="actions"><CTA label="Kostenloses Erstgespräch"/><a className="play" href="#arbeitstag"><i><Play/></i>Abläufe ansehen</a></div>
+          <div className="actions"><CTA label="Kostenloses Erstgespräch"/><a className="play" href="#leistungen"><i><Play/></i>Leistungen ansehen</a></div>
         </div>
         <Flow/>
       </section>

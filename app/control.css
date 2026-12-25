@@ -130,6 +130,7 @@
 .desk{width:min(100%,560px);margin-inline:auto}
 }
 @media(max-width:560px){
+#kontrolle{padding-bottom:60px}
 .sheetcard{padding:32px 22px 34px}
 .inbox{width:100%}
 .trail{margin-left:1.2em}
