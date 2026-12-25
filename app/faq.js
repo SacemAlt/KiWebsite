@@ -14,8 +14,19 @@ const questions=[
 ]
 
 export default function Faq(){
-  // Questions stay open until they are closed, so the one just tapped never slides away.
-  const [open,setOpen]=useState([0])
+  const [open,setOpen]=useState(0)
+  // Only one answer is open. When a long one above closes, the question just tapped must not slide under the header.
+  const toggle=(i,button)=>{
+    setOpen(open===i?-1:i)
+    if(open===i)return
+    const end=performance.now()+600
+    const hold=now=>{
+      const hidden=button.getBoundingClientRect().top-document.querySelector('.bar').offsetHeight-12
+      if(hidden<0)scrollBy({top:hidden,behavior:'instant'})
+      if(now<end)requestAnimationFrame(hold)
+    }
+    requestAnimationFrame(hold)
+  }
   return <section id="fragen" className="block"><div className="wrap">
     <div className="fq-head">
       <h2>Häufige Fragen</h2>
@@ -23,9 +34,9 @@ export default function Faq(){
     </div>
     <div className="fq-list">
       {questions.map(([question,answer],i)=>{
-        const on=open.includes(i)
+        const on=open===i
         return <div key={question} className={'fq-item'+(on?' fq-open':'')}>
-          <h3><button aria-expanded={on} aria-controls={'antwort-'+i} onClick={()=>setOpen(now=>on?now.filter(one=>one!==i):[...now,i])}>{question}<i><ChevronDown/></i></button></h3>
+          <h3><button aria-expanded={on} aria-controls={'antwort-'+i} onClick={event=>toggle(i,event.currentTarget)}>{question}<i><ChevronDown/></i></button></h3>
           <div className="fq-answer" id={'antwort-'+i}><p>{answer}</p></div>
         </div>
       })}
