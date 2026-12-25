@@ -1,16 +1,21 @@
 import {useEffect,useRef,useState} from 'react'
-import {ArrowUpRight} from 'lucide-react'
+import {ArrowUpRight,Check} from 'lucide-react'
 
 const START=7,END=20
 // One example day, told twice. Each task keeps its place in the list and changes its size: [from, to, label], first without AI, then with it.
+// A task without a second label is gone with AI. Its work shows up as a line in the hours at the customer.
 const tasks=[
-  [[7,8.5,'E-Mails beantworten'],[7,7.75,'Fertige Antworten prüfen']],
-  [[12,13,'Verpasste Anrufe zurückrufen'],[12,12.75,'Anrufnotizen durchgehen']],
-  [[16,17.5,'Rechnungen abtippen'],[16,16.75,'Rechnungen freigeben']],
-  [[17.5,20,'Angebote schreiben'],[16.75,17.5,'Angebote prüfen und senden']]
+  [[7,8.5,'E-Mails beantworten'],[7,7.75,'E-Mails freigeben']],
+  [[12,13,'Verpasste Anrufe zurückrufen'],[12,12]],
+  [[16,17.5,'Rechnungen abtippen'],[16,16.75,'Angebote freigeben']],
+  [[17.5,20,'Angebote schreiben'],[16.75,16.75]]
 ]
-const fixed=[[8.5,12,'Beim Kunden'],[13,16,'Beim Kunden']]
-const free=[[7.75,8.5,'Kaffee mit dem Team'],[17.5,20,'Feierabend']]
+// What the AI does meanwhile. The same work as in the ready-made workflows below.
+const fixed=[
+  [8.5,12,'Beim Kunden',['KI geht ans Telefon','KI trägt Termine ein','KI bereitet E-Mails vor']],
+  [13,16,'Beim Kunden',['KI erfasst Rechnungen','KI schreibt Angebote vor']]
+]
+const free=[[7.75,8.5,'Kaffee mit dem Team'],[12,13,'Mittagspause'],[16.75,20,'Feierabend']]
 const at=([from,to])=>({'--from':from-START,'--long':to-from})
 
 export default function Day(){
@@ -44,7 +49,7 @@ export default function Day(){
         </div>
         <div className="dy-says">
           <div aria-hidden={ai}><h3><span>20 Uhr.</span> Sie schreiben noch Angebote.</h3><p>Tagsüber waren Sie beim Kunden. Anrufe, E-Mails und Rechnungen sind liegen geblieben.</p></div>
-          <div aria-hidden={!ai}><h3><span>17:30 Uhr.</span> Feierabend.</h3><p>Anrufe, E-Mails, Rechnungen und Angebote hat die KI vorbereitet. Sie haben nur noch geprüft und freigegeben.</p></div>
+          <div aria-hidden={!ai}><h3><span>16:45 Uhr.</span> Feierabend.</h3><p>Während Sie beim Kunden waren, hat die KI die Büroarbeit erledigt. Sie haben nur noch geprüft und freigegeben.</p></div>
         </div>
         <a className="btn" href="#kontakt">Erstgespräch anfragen<ArrowUpRight/></a>
       </div>
@@ -52,11 +57,11 @@ export default function Day(){
         {Array.from({length:END-START+1},(_,i)=><span key={i} className={'dy-hour'+(i%2?' dy-odd':'')} style={{'--from':i}}>{START+i}:00</span>)}
         <div className="dy-blocks">
           {free.map(block=><div key={block[2]} className="dy-free" style={at(block)}><b>{block[2]}</b></div>)}
-          {fixed.map((block,i)=><div key={i} className="dy-fixed" style={at(block)}><b>{block[2]}</b></div>)}
-          {tasks.map((pair,i)=><div key={i} className="dy-task" style={{...at(pair[ai?1:0]),'--i':i}}><b>{pair[0][2]}</b><b>{pair[1][2]}</b></div>)}
+          {fixed.map((block,i)=><div key={i} className="dy-fixed" style={at(block)}><b>{block[2]}</b><div className="dy-ki">{block[3].map((work,n)=><span key={work} style={{'--n':n}}><Check/>{work}</span>)}</div></div>)}
+          {tasks.map((pair,i)=><div key={i} className={'dy-task'+(pair[1][2]?'':' dy-gone')} style={{...at(pair[ai?1:0]),'--i':i}}><b>{pair[0][2]}</b><b>{pair[1][2]}</b></div>)}
         </div>
       </div>
     </div>
-    <p className="dy-note">Beispiel für einen Tag im Handwerksbetrieb.</p>
+    <p className="dy-note">Beispiel für einen Handwerksbetrieb, in dem Telefon, Termine, E-Mails, Rechnungen und Angebote mit KI automatisiert sind.</p>
   </div></section>
 }

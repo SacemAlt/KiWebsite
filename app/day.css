@@ -34,6 +34,12 @@
 .dy-blocks>div{position:absolute;left:0;right:0;top:calc(var(--from)*var(--hour) + 2px);height:calc(var(--long)*var(--hour) - 4px);border-radius:11px;overflow:hidden}
 .dy-blocks b{position:absolute;left:15px;top:min(9px,calc((var(--long)*var(--hour) - 4px)/2 - 10px));font-weight:570;line-height:20px;white-space:nowrap}
 .dy-fixed{background:#eef0ea;color:#474e46}
+/* What the AI does while nobody is in the office. The lines come once the tasks have moved. */
+.dy-ki{position:absolute;left:15px;top:calc(var(--hour)*.55 + 16px);display:grid;gap:calc(var(--hour)*.4 - 7px);line-height:20px;font-weight:560;color:var(--ink);white-space:nowrap}
+.dy-ki span{display:flex;align-items:center;gap:9px;opacity:0;transition:opacity .12s}
+.dy-ki svg{flex:none;width:18px;height:18px;padding:3px;border-radius:50%;background:var(--green);stroke-width:3.5}
+.dy-ai .dy-ki span{opacity:1;animation:dy-ki .5s calc(var(--n)*.12s + .45s) var(--ease) backwards}
+@keyframes dy-ki{from{opacity:0;transform:translateX(-10px)}}
 /* Black is lost time, as in the year above. Lime is what is left of it.
    All blocks move at the same time, so neighbours never overlap. Only the colour runs down the day. */
 .dy-task{--turn:calc(var(--i)*60ms);--move:.8s cubic-bezier(.6,0,.15,1);background:var(--ink);color:#fff;transition:top var(--move),height var(--move),background-color .3s var(--turn)}
@@ -42,12 +48,13 @@
 .dy-task b{opacity:1;transition:opacity .2s calc(var(--turn) + .16s),top var(--move)}
 .dy-task b:last-child{color:var(--ink)}
 .dy-ai .dy-task b:first-child,.dy-card:not(.dy-ai) .dy-task b:last-child{opacity:0;transition:opacity .12s var(--turn),top var(--move)}
+.dy-ai .dy-gone{opacity:0;transition:top var(--move),height var(--move),background-color .3s var(--turn),opacity .2s .4s}
 /* The time that is won lies behind the tasks. They uncover it when they shrink and cover it again when they grow. */
-.dy-free{background:#f1fadb;color:#46611a;opacity:0;transition:opacity 0s .8s}
-.dy-ai .dy-free{opacity:1;transition:none}
+.dy-free{background:#f1fadb;color:#46611a;opacity:0;transition:opacity .2s .6s}
+.dy-ai .dy-free{opacity:1;transition:opacity .2s}
 .dy-free b{opacity:0;transition:opacity .12s}
 .dy-ai .dy-free b{opacity:1;transition:opacity .4s .5s}
-.dy-free:nth-child(2) b{inset:0;display:grid;place-items:center;font-size:clamp(22px,1.9vw,32px);letter-spacing:-.045em}
+.dy-free:nth-child(3) b{inset:0;display:grid;place-items:center;font-size:clamp(22px,1.9vw,32px);letter-spacing:-.045em}
 
 /* First view: the day fills up from morning to evening. */
 .dy-wait :is(.dy-task,.dy-fixed){opacity:0}
@@ -72,6 +79,8 @@
 .dy-hour:after{left:44px}
 .dy-hour{font-size:13px}
 .dy-blocks{margin-left:50px}
-.dy-blocks b{left:12px}
+.dy-blocks b,.dy-ki{left:12px}
+.dy-ki{font-size:14px}
+.dy-ki span{gap:7px}
 }
 @media(prefers-reduced-motion:reduce){.dy-card *,.dy-card *:before{transition:none!important;animation:none!important}}
