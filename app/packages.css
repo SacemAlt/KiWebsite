@@ -1,4 +1,4 @@
-#pakete{padding-top:0}
+#pakete{padding-top:0;scroll-margin-top:var(--bar)}
 /* Title and text are one block on the left edge of the cards. */
 .pk-head h2{margin:0}
 .pk-head p{max-width:40em;margin-top:clamp(12px,1.1vw,18px);text-wrap:pretty}

@@ -1,4 +1,4 @@
-#arbeitstag{padding-top:0}
+#arbeitstag{padding-top:0;scroll-margin-top:var(--bar)}
 /* Title and text are one block on the left edge of the card. */
 .dy-head{margin-bottom:clamp(24px,min(3vw,4.6vh),52px)}
 .dy-head h2{margin:0}

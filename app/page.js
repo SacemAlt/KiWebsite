@@ -50,7 +50,9 @@ function ContactForm(){
   </form>}</div></section>
 }
 
-const links=[['leistungen','Leistungen'],['arbeitsweise','So arbeiten wir'],['beispiele','Beispiele'],['rechner','Zeitersparnis'],['fragen','Häufige Fragen']]
+// In the order of the page, so the marked link moves from left to right while scrolling.
+// A third entry is the last section that still belongs to the link: it stays marked until there.
+const links=[['leistungen','Leistungen','kosten'],['arbeitstag','KI im Alltag'],['pakete','KI-Workflows','kontrolle'],['arbeitsweise','So arbeiten wir'],['fragen','Häufige Fragen'],['kontakt','Kontakt']]
 function Header(){
   const [open,toggle]=useState(false),[solid,setSolid]=useState(false),[active,setActive]=useState('')
   const button=useRef(null)
@@ -58,8 +60,8 @@ function Header(){
   useEffect(()=>{
     const ends='onscrollend' in window
     let timer,jumping=false
-    const mark=()=>setActive(links.find(([id])=>{
-      const {top,bottom}=document.getElementById(id).getBoundingClientRect(),line=innerHeight*.35
+    const mark=()=>setActive(links.find(([id,,last=id])=>{
+      const {top}=document.getElementById(id).getBoundingClientRect(),{bottom}=document.getElementById(last).getBoundingClientRect(),line=innerHeight*.35
       return top<=line&&bottom>line
     })?.[0]??'')
     const arrive=()=>{jumping=false;mark()}
