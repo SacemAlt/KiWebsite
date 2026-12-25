@@ -1,82 +1,77 @@
 import {useEffect,useRef,useState} from 'react'
-import {ArrowUpRight,CalendarDays,Check,Lightbulb,Phone,Plus} from 'lucide-react'
+import {ArrowUpRight,Check,FileText,Phone,Plus} from 'lucide-react'
 
-// What the visitor picks, what it brings, and which workflow goes well with it.
+// Each picture shows the finished result, so the visitor sees what lands on the desk.
+const Call=()=><div className="pk-view pk-call">
+  <div className="pk-ring"><i><Phone/></i><span>KI spricht mit Frau Krüger</span><u>{[8,16,11,20,13,18,9].map((h,i)=><s key={i} style={{height:h,'--i':i}}/>)}</u></div>
+  <div className="pk-paper"><small>Notiz für Sie</small><b>Heizung ausgefallen</b><span>Bittet heute um Rückruf</span></div>
+</div>
+const Reply=()=><div className="pk-view pk-mail">
+  <div className="pk-paper"><img src="/logos/outlook.svg" alt=""/><b>Thomas Berger</b><span>Was kostet eine Wartung?</span></div>
+  <div className="pk-paper"><small>Antwort liegt bereit</small><span>Guten Tag Herr Berger, eine Wartung kostet 180 €.</span><em>Senden</em></div>
+</div>
+const Week=()=><div className="pk-view pk-week"><div className="pk-paper">
+  {['Mo','Di','Mi','Do','Fr'].map((day,i)=><div key={day}><small>{day}</small>{[[1,0,1],[0,1,1],[1,1,0],[1,0,1],[0,1,0]][i].map((busy,n)=>i===3&&n===1?<b key={n}>10 Uhr</b>:<i key={n} className={busy?'busy':''}/>)}</div>)}
+</div><div className="pk-tag"><Check/>Termin für Frau Krüger</div></div>
+const Quote=()=><div className="pk-view pk-quote"><div className="pk-paper">
+  <b>Angebot</b><small>Malerarbeiten, 3 Büros</small>
+  <p><span>120 m² streichen</span><span>1.440 €</span></p><p><span>Farbe und Material</span><span>380 €</span></p><p><b>Gesamt</b><b>1.820 €</b></p>
+</div></div>
+const Receipt=()=><div className="pk-view pk-bill">
+  <div className="pk-slip"><small>Rechnung</small><i/><i/><i/><b>238,00 €</b></div>
+  <ul>{['Holz Meier','238,00 €','12. März'].map((value,i)=><li key={value} style={{'--i':i}}><Check/>{value}</li>)}</ul>
+</div>
+const Answer=()=><div className="pk-view pk-chat">
+  <div>Welchen Rabatt bekommt Firma Berger?</div>
+  <div>5 Prozent ab 1.000 € Auftragswert.<span><FileText/>Preisliste.pdf, Seite 4</span></div>
+</div>
+
 const flows=[
-  {name:'KI-Telefonassistent',Icon:Phone,gain:'Kein Anruf geht verloren',next:2},
-  {name:'KI-E-Mail-Assistent',logo:'outlook',gain:'Antworten liegen bereit',next:3},
-  {name:'KI-Terminassistent',Icon:CalendarDays,gain:'Termine ohne Hin und Her',next:0},
-  {name:'KI-Angebotsassistent',logo:'excel',gain:'Schneller beim Kunden',next:4},
-  {name:'KI-Rechnungserfassung',logo:'datev',gain:'Kein Abtippen mehr',next:3},
-  {name:'KI-Wissensassistent',logo:'teams',gain:'Antworten fürs ganze Team',next:1},
-  {name:'Eigene KI-Lösung',Icon:Lightbulb,gain:'Genau für Ihren Ablauf',next:5}
+  ['KI-Telefonassistent','Geht ans Telefon, wenn Sie gerade nicht können, und beantwortet einfache Fragen. Sie bekommen danach eine Notiz.','Sie oft unterwegs sind.',Call],
+  ['KI-E-Mail-Assistent','Liest neue E-Mails und schreibt die passende Antwort vor. Verschickt wird sie erst, wenn Sie zustimmen.','Ihr Postfach immer voll ist.',Reply],
+  ['KI-Terminassistent','Bietet Ihren Kunden freie Zeiten an, auch nach Feierabend. Der Termin steht danach in Ihrem Kalender.','Sie viele Termine haben.',Week],
+  ['KI-Angebotsassistent','Macht aus einer Kundenanfrage ein fertiges Angebot mit Ihren Preisen. Sie prüfen es und schicken es ab.','Angebote oft liegen bleiben.',Quote],
+  ['KI-Rechnungserfassung','Übernimmt Lieferant, Betrag und Datum aus jeder Rechnung. Ihre Buchhaltung bekommt alles vorbereitet.','Sie viele Belege abtippen.',Receipt],
+  ['KI-Wissensassistent','Beantwortet Fragen Ihres Teams aus Ihren eigenen Unterlagen und zeigt, in welchem Dokument die Antwort steht.','Ihr Team oft nachfragt.',Answer],
+  ['Eigene KI-Lösung','Ihre Aufgabe ist nicht dabei? Erzählen Sie uns, was Sie jede Woche Zeit kostet. Wir bauen den passenden Workflow für Ihren Betrieb.']
 ]
-const OWN=flows.length-1,ROW=60,GAP=10,HEIGHT=flows.length*(ROW+GAP)-GAP,CORE=66,STEP=2600
-const y=i=>i*(ROW+GAP)+ROW/2
-const curve=(x1,y1,x2,y2)=>{const m=(x1+x2)/2;return `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`}
 
 export default function Packages(){
-  const panel=useRef(null),wires=useRef(null),sent=useRef('')
-  const [chosen,choose]=useState([]),[touched,touch]=useState(false),[hint,setHint]=useState(-1),[width,setWidth]=useState(440)
+  const grid=useRef(null),sent=useRef(''),[chosen,choose]=useState([])
+  // Without JavaScript the finished pictures are visible. With it the result is added once, when it comes into view.
   useEffect(()=>{
-    const size=new ResizeObserver(([entry])=>entry.contentRect.width&&setWidth(Math.round(entry.contentRect.width)))
-    size.observe(wires.current)
-    return ()=>size.disconnect()
+    const cards=[...grid.current.querySelectorAll('.pk-card')]
+    const io=new IntersectionObserver(entries=>entries.forEach(({isIntersecting,target})=>{if(isIntersecting){target.dataset.play='run';io.unobserve(target)}}),{threshold:.35})
+    cards.forEach(card=>{if(card.getBoundingClientRect().top>innerHeight)card.dataset.play='wait';io.observe(card)})
+    return ()=>io.disconnect()
   },[])
-  // Until the first click, the panel presents one workflow after another by itself.
-  useEffect(()=>{
-    if(touched||matchMedia('(prefers-reduced-motion: reduce)').matches)return
-    let timer
-    const io=new IntersectionObserver(([entry])=>{
-      clearInterval(timer)
-      if(!entry.isIntersecting)return setHint(-1)
-      setHint(0)
-      timer=setInterval(()=>setHint(i=>(i+1)%flows.length),STEP)
-    },{threshold:.35})
-    io.observe(panel.current)
-    return ()=>{clearInterval(timer);io.disconnect();setHint(-1)}
-  },[touched])
-  const toggle=i=>{touch(true);choose(list=>list.includes(i)?list.filter(item=>item!==i):[...list,i])}
-  const idea=[...chosen].reverse().map(i=>flows[i].next).find(i=>!chosen.includes(i))
+  const toggle=i=>choose(list=>list.includes(i)?list.filter(item=>item!==i):[...list,i])
+  const names=[...chosen].sort().map(i=>flows[i][0]).join(', ')
   // Hands the selection to the contact form and leaves the visitor's own words there untouched.
   const ask=()=>{
     const field=document.querySelector('#kontakt [name=aufgabe]')
     if(!field)return
-    const text=chosen.length?'Ich interessiere mich für: '+[...chosen].sort().map(i=>flows[i].name).join(', ')+'.':''
+    const text='Ich interessiere mich für: '+names+'.'
     const other=(sent.current?field.value.replace(sent.current,''):field.value).trim()
     field.value=[text,other].filter(Boolean).join('\n\n').slice(0,1000)
     sent.current=text
   }
-  const state=i=>chosen.includes(i)?'on':hint===i?'pk-now':''
   return <section id="pakete" className="block"><div className="wrap">
     <div className="pk-head">
-      <h2>Was soll die KI für Sie übernehmen?</h2>
-      <p>KI-Workflows, die wir in Ihren Programmen einrichten. Wählen Sie einen oder gleich mehrere.</p>
+      <h2>Fertige KI-Workflows für Ihren Betrieb</h2>
+      <p>Wählen Sie aus, was zu Ihnen passt, gerne auch mehrere. Wir richten alles für Sie ein.</p>
     </div>
-    <div className="pk-panel" ref={panel}>
-      <div className="pk-map">
-        <div className="pk-list">{flows.map(({name,logo,Icon,gain},i)=><button key={name} className={state(i)} aria-pressed={chosen.includes(i)} onClick={()=>toggle(i)}>
-          <i>{logo?<img src={'/logos/'+logo+'.svg'} alt=""/>:<Icon/>}</i>
-          <span>{name}<small>{gain}</small></span>
-          <u>{chosen.includes(i)?<Check/>:<Plus/>}</u>
-        </button>)}</div>
-        <div className="pk-wires" ref={wires} aria-hidden="true">
-          <svg width={width} height={HEIGHT} viewBox={`0 0 ${width} ${HEIGHT}`}>{flows.map((_,i)=>{
-            const c=HEIGHT/2+(i-OWN/2)*12,left=curve(0,y(i),width/2-CORE,c),right=curve(width/2+CORE,c,width,y(i))
-            return <g key={i} className={state(i)}>
-              <path d={left}/><path d={right}/>
-              <path className="run" pathLength="100" d={left}/><path className="run out" pathLength="100" d={right}/>
-            </g>
-          })}</svg>
-          <div className={'pk-core'+(chosen.length||hint>=0?' live':'')}>KI</div>
-        </div>
-        <ul className="pk-gains" aria-hidden="true">{flows.map(({name,gain},i)=><li key={name} className={state(i)}><Check/>{gain}</li>)}</ul>
-      </div>
-      <div className="pk-foot">
-        <p aria-live="polite">{chosen.length?<b>{chosen.length} ausgewählt</b>:'Unsicher, womit Sie anfangen sollen? Wir beraten Sie kostenlos.'}</p>
-        {idea!==undefined&&<button key={idea} onClick={()=>toggle(idea)}>Passt gut dazu: <b>{flows[idea].name}</b><Plus/></button>}
-        <a className="btn" href="#kontakt" onClick={ask}>{chosen.length?'Auswahl anfragen':'Erstgespräch anfragen'}<ArrowUpRight/></a>
-      </div>
-    </div>
+    <div className="pk-grid" ref={grid}>{flows.map(([name,text,fit,View],i)=>{
+      const on=chosen.includes(i)
+      return <article key={name} className={'pk-card'+(View?'':' pk-own')+(on?' pk-on':'')}>
+        {View&&<div className="pk-stage" aria-hidden="true"><View/></div>}
+        <div className="pk-text"><h3>{name}</h3><p>{text}</p>{fit&&<p className="pk-fit">Ideal, wenn {fit}</p>}</div>
+        <button aria-pressed={on} aria-label={name+(on?' ausgewählt':' auswählen')} onClick={()=>toggle(i)}>{on?<><Check/>Ausgewählt</>:<><Plus/>Auswählen</>}</button>
+      </article>
+    })}</div>
+    {chosen.length>0&&<div className="pk-bar">
+      <p aria-live="polite"><b>{chosen.length} ausgewählt</b><span>{names}</span></p>
+      <a className="btn" href="#kontakt" onClick={ask}>Auswahl anfragen<ArrowUpRight/></a>
+    </div>}
   </div></section>
 }
