@@ -39,7 +39,7 @@ function ContactForm(){
       set(response.ok?'ok':'error')
     }catch{set('error')}
   }
-  return <section id="kontakt"><div className="wrap block duo"><div><em>Kostenloses Erstgespräch</em><h2>Lassen Sie uns über Ihren Betrieb sprechen.</h2><p>Sie erzählen uns, welche Arbeit bei Ihnen zu viel Zeit kostet. Wir zeigen Ihnen, wo KI Sie entlasten kann und womit Sie am besten anfangen.</p></div>
+  return <section id="kontakt"><div className="wrap block duo"><div><em>Kostenloses Erstgespräch</em><h2>Lassen Sie uns über Ihr Unternehmen sprechen.</h2><p>Sie erzählen uns, welche Arbeit bei Ihnen zu viel Zeit kostet. Wir zeigen Ihnen, wo KI Sie entlasten kann und womit Sie am besten anfangen.</p></div>
   {state==='ok'?<h3 role="status">Vielen Dank für Ihre Anfrage. Wir schicken Ihnen einen Terminvorschlag per E-Mail.</h3>:<form onSubmit={submit}>
     <label>Ihr Name<input name="name" required maxLength={100} autoComplete="name"/></label>
     <label>Ihre E-Mail-Adresse<input name="email" type="email" required maxLength={254} autoComplete="email"/></label>

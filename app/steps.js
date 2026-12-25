@@ -9,7 +9,7 @@ const choice=[
   ['Weglassen','Was niemand braucht, kostet nichts mehr.',['Doppelte Listen','Ungenutzte Abos']]
 ]
 const morning=[['6:42','Eine Krankmeldung kommt herein.'],['6:43','Die KI schlägt drei Kollegen vor, die frei sind und die Aufgabe beherrschen.'],['6:45','Sie wählen mit einem Klick aus.',true],['6:49','Jana Keller sagt zu. Der Einsatzplan ist angepasst.'],['6:50','Der Kunde weiß, wer heute kommt.']]
-const after=[['Üben an echten Aufgaben','Ihr Team arbeitet mit dem neuen Ablauf, bis er sitzt.'],['Anleitung ohne Fachwörter','Jeder kann nachlesen, was zu tun ist.'],['Ein fester Ansprechpartner','Bei Fragen wissen Sie, wen Sie anrufen.'],['Anpassung bei Veränderungen','Ihr Betrieb verändert sich, der Ablauf zieht mit.']]
+const after=[['Üben an echten Aufgaben','Ihr Team arbeitet mit dem neuen Ablauf, bis er sitzt.'],['Anleitung ohne Fachwörter','Jeder kann nachlesen, was zu tun ist.'],['Ein fester Ansprechpartner','Bei Fragen wissen Sie, wen Sie anrufen.'],['Anpassung bei Veränderungen','Ihr Unternehmen verändert sich, der Ablauf zieht mit.']]
 
 const steps=[
   {id:'analyse',title:'Analyse',text:'Wir gehen Ihren Arbeitsalltag durch und halten fest, wo viel von Hand gemacht wird.',
