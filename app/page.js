@@ -7,6 +7,7 @@ import Flow from './flow'
 import Offer from './offer'
 import Control from './control'
 import Packages from './packages'
+import Cost from './cost'
 import Steps from './steps'
 import Services from './services'
 import consult from './consult.png'
@@ -152,6 +153,7 @@ export default function Home(){
     <Offer/>
     <Control/>
     <Packages/>
+    <Cost/>
     <Steps/>
     <Services/>
     <Cinema/>
