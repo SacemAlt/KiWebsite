@@ -2,13 +2,14 @@
 
 /* The one coloured surface between the white cards: black days on lime. Left the hours and their price, right the year.
    Both columns end at the same height: the calendar is sized to the left side, the last few pixels go between the sliders. */
-.yr-panel{display:grid;grid-template:auto 1fr/minmax(0,1fr) clamp(310px,23.5vw,430px);grid-template-areas:'sum year' 'sets year';gap:clamp(24px,min(2.8vw,5vh),52px) clamp(44px,9vw,170px);padding:clamp(28px,min(3.8vw,5.6vh),76px) clamp(36px,4.2vw,80px);border-radius:clamp(28px,2.8vw,48px);background:var(--green)}
+.yr-panel{display:grid;grid-template:auto 1fr/minmax(0,1fr) clamp(310px,27vw,510px);grid-template-areas:'sum year' 'sets year';gap:clamp(24px,min(3.2vw,5.6vh),60px) clamp(44px,9vw,170px);padding:clamp(28px,min(3.8vw,5.6vh),76px) clamp(36px,4.2vw,80px);border-radius:clamp(28px,2.8vw,48px);background:var(--green)}
 .yr-panel p{font-size:clamp(16px,1.2vw,21px);line-height:1.45;color:#2c3a14;text-wrap:pretty}
 .yr-sum{grid-area:sum}
-.yr-sum output{display:block;font-size:clamp(58px,min(7.6vw,14.6vh),146px);font-weight:500;line-height:1;letter-spacing:-.07em;white-space:nowrap}
+.yr-sum output{display:block;font-size:clamp(58px,min(8.3vw,15.6vh),164px);font-weight:500;line-height:1;letter-spacing:-.07em;white-space:nowrap}
 .yr-sum p{max-width:30em;margin-top:clamp(8px,min(.9vw,1.4vh),16px)}
-.yr-sum .yr-what{margin-top:8px;font-size:clamp(18px,1.45vw,25px);font-weight:560;letter-spacing:-.025em;line-height:1.3;color:var(--ink)}
-.yr-sets{grid-area:sets;display:grid;align-content:space-between;gap:clamp(8px,min(1.6vw,2.2vh),28px);margin-bottom:-7px}
+.yr-sum .yr-what{margin-top:clamp(8px,1vw,18px);font-size:clamp(18px,1.55vw,28px);font-weight:560;letter-spacing:-.025em;line-height:1.3;color:var(--ink)}
+/* The sliders reach a little further than the text above them, towards the calendar. */
+.yr-sets{grid-area:sets;max-width:34em;font-size:clamp(16px,1.2vw,21px);display:grid;align-content:space-between;gap:clamp(8px,min(1.6vw,2.2vh),28px);margin-bottom:-7px}
 
 .yr-read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .yr-count{display:flex;margin-left:-.01em;transition:opacity .6s}
@@ -18,7 +19,7 @@
 .yr-wait .yr-count{opacity:0}
 .yr-wait *,.yr-wait *:before,.yr-wait *:after{transition:none!important;animation:none!important}
 
-.yr-set{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 16px;font-size:clamp(16px,1.15vw,20px);font-weight:540}
+.yr-set{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:clamp(4px,.6vw,12px) 16px;font-size:clamp(16px,1.3vw,23px);font-weight:540}
 .yr-set b{font-size:1.35em;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .yr-set input[type=range]{--thumb:30px;grid-column:1/-1;-webkit-appearance:none;appearance:none;height:44px;margin:0;padding:0;border:0;border-radius:22px;background:linear-gradient(var(--ink),var(--ink)) 0/calc(var(--thumb)/2 + var(--at)*(100% - var(--thumb))) 6px no-repeat,linear-gradient(#13171326,#13171326) 0/100% 6px no-repeat;background-position-y:center;touch-action:pan-y}
 .yr-set input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--thumb);height:var(--thumb);border:9px solid var(--ink);border-radius:50%;background:#fff;transition:border-width .2s}
@@ -27,7 +28,7 @@
 .yr-set input:focus-visible{outline-color:var(--ink);outline-offset:0;border-radius:22px}
 
 .yr-year{grid-area:year}
-#kosten .yr-when{min-height:2.2em;font-size:clamp(24px,1.95vw,36px);line-height:1.1}
+#kosten .yr-when{min-height:2.2em;font-size:clamp(24px,2.25vw,42px);line-height:1.1}
 .yr-year p{margin-top:8px;font-variant-numeric:tabular-nums}
 /* The month changes with a small step, the rest of the sentence stays. */
 .yr-when span{display:inline-block;animation:yr-word .45s cubic-bezier(.2,.8,.2,1)}
@@ -52,7 +53,7 @@
 
 @media(max-width:860px){
 .yr-panel{grid-template:none;grid-template-columns:minmax(0,1fr);grid-template-areas:'sum' 'sets' 'year';gap:32px;padding:36px}
-.yr-sets{grid-template-columns:1fr 1fr;gap:36px}
+.yr-sets{grid-template-columns:1fr 1fr;gap:36px;max-width:none}
 #kosten .yr-when{min-height:0}
 .yr-months{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 18px;margin-top:22px}
 }
