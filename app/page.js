@@ -1,6 +1,6 @@
 ﻿'use client'
-import {useEffect,useRef,useState} from 'react'
-import {ArrowUpRight,ArrowUp,Play} from 'lucide-react'
+import {useEffect,useState} from 'react'
+import {ArrowUpRight,Play} from 'lucide-react'
 import Flow from './flow'
 import Offer from './offer'
 import Control from './control'
@@ -9,17 +9,11 @@ import Cost from './cost'
 import Day from './day'
 import Steps from './steps'
 import Faq from './faq'
+import Header from './header'
+import Footer from './footer'
 import holdOffscreen from './offscreen'
-import glide from './glide'
 // Not shown for now, see below: import Services from './services'
 
-function Brand({onClick}){
-  return <a className="brand" href="#start" onClick={onClick}>
-    <svg viewBox="0 0 52 42" aria-hidden="true" fill="currentColor">
-      {[0,1,2].map(n=><path key={n} transform={'translate('+(-n*4)+' '+(n*12)+')'} d="M9 16C17 -5 35 13 51 0C44 23 25 4 9 16Z"/>)}
-    </svg>Flusswerk
-  </a>
-}
 function CTA({label='Erstgespräch anfragen'}){return <a className="btn" href="#kontakt">{label}<ArrowUpRight/></a>}
 const programs=[['Outlook','outlook'],['Excel','excel'],['Google Drive','google-drive'],['DATEV','datev'],['Teams','teams']]
 function Programs(){
@@ -49,64 +43,6 @@ function ContactForm(){
   </form>}</div></section>
 }
 
-// In the order of the page, so the marked link moves from left to right while scrolling.
-// A third entry is the last section that still belongs to the link: it stays marked until there.
-const links=[['leistungen','Leistungen','kosten'],['arbeitstag','KI im Alltag'],['pakete','KI-Workflows','kontrolle'],['arbeitsweise','So arbeiten wir'],['fragen','Häufige Fragen'],['kontakt','Kontakt']]
-function Header(){
-  const [open,toggle]=useState(false),[solid,setSolid]=useState(false),[active,setActive]=useState('')
-  const button=useRef(null)
-  const close=()=>toggle(false)
-  useEffect(()=>{
-    let stop
-    const mark=()=>setActive(links.find(([id,,last=id])=>{
-      const {top}=document.getElementById(id).getBoundingClientRect(),{bottom}=document.getElementById(last).getBoundingClientRect(),line=innerHeight*.35
-      return top<=line&&bottom>line
-    })?.[0]??'')
-    const scroll=()=>{
-      setSolid(scrollY>8)
-      if(!stop)mark()
-    }
-    // A jump marks its target at once. The sections it passes on the way stay unmarked.
-    const jump=e=>{
-      const hash=e.target.closest('a[href^="#"]')?.hash,id=hash?.slice(1),target=id&&document.getElementById(id)
-      if(!target||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
-      e.preventDefault()
-      stop?.()
-      setActive(links.some(([link])=>link===id)?id:'')
-      stop=glide(target,hash,()=>{stop=null;mark()})
-    }
-    scroll()
-    addEventListener('scroll',scroll,{passive:true})
-    document.addEventListener('click',jump)
-    return ()=>{
-      stop?.();removeEventListener('scroll',scroll)
-      document.removeEventListener('click',jump)
-    }
-  },[])
-  useEffect(()=>{
-    if(!open)return
-    const main=document.querySelector('main'),root=document.documentElement,wide=matchMedia('(min-width: 981px)')
-    const key=e=>{if(e.key==='Escape'){close();button.current.focus()}}
-    main.inert=true;root.style.overflow='hidden'
-    addEventListener('keydown',key);wide.addEventListener('change',close)
-    return ()=>{main.inert=false;root.style.overflow='';removeEventListener('keydown',key);wide.removeEventListener('change',close)}
-  },[open])
-  return <header className={'bar'+(solid?' solid':'')+(open?' open':'')}>
-    <div className="wrap">
-      <Brand onClick={close}/>
-      <div className="panel" id="menu">
-        <nav aria-label="Hauptmenü">
-          {links.map(([id,name])=><a key={id} href={'#'+id} aria-current={active===id?'location':undefined} onClick={close}>{name}</a>)}
-        </nav>
-        <div className="invite"><p>Das erste Gespräch ist kostenlos.</p><a className="btn" href="#kontakt" onClick={close}>Erstgespräch anfragen</a></div>
-      </div>
-      <a className="btn" href="#kontakt" onClick={close}>Erstgespräch<span> anfragen</span></a>
-      <button ref={button} className="menu" aria-controls="menu" aria-expanded={open} aria-label={open?'Menü schließen':'Menü öffnen'} onClick={()=>toggle(!open)}><i/></button>
-    </div>
-    <div className="veil" onClick={close}/>
-  </header>
-}
-
 export default function Home(){
   useEffect(holdOffscreen,[])
   return <><Header/><main id="start">
@@ -131,7 +67,7 @@ export default function Home(){
     <Faq/>
     <ContactForm/>
     {/* Kept for later, together with its import above: <Services/> */}
-    <footer className="wrap"><Brand/><a href="#start">Nach oben <ArrowUp/></a></footer>
+    <Footer/>
   </main></>
 }
 

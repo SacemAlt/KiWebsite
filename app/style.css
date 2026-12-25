@@ -6,6 +6,7 @@
 @import './cost.css';
 @import './day.css';
 @import './faq.css';
+@import './legal.css';
 *{box-sizing:border-box}
 :root{--ink:#131713;--green:#d5fa79;--soft:#f6f7f2;--line:#d5d9d0;--night:#0f1411;--bar:84px}
 html{scroll-padding-top:24px}
@@ -105,7 +106,7 @@ textarea{min-height:90px;resize:vertical}
 footer.wrap{width:100%;padding:36px max(6.5%,(100vw - 1580px)/2);border-top:1px solid #ffffff26}
 footer a{gap:8px}
 /* No room for all links: the button beside them leads to the same place. */
-@media(min-width:981px) and (max-width:1080px){nav a[href="#kontakt"]{display:none}}
+@media(min-width:981px) and (max-width:1080px){nav a[href$="#kontakt"]{display:none}}
 @media(min-width:981px) and (max-width:1320px){
 nav{gap:18px;font-size:15px}.bar>.wrap{gap:24px}.bar .wrap>.btn span{display:none}
 }
