@@ -1,7 +1,8 @@
 #arbeitstag{padding-top:0}
-.dy-head{display:grid;grid-template-columns:7fr 5fr;gap:20px;align-items:end;margin-bottom:clamp(24px,min(3vw,4.6vh),52px)}
-.dy-head h2{margin:0;max-width:10em}
-.dy-head p{max-width:27em;text-wrap:pretty}
+/* Title and text are one block on the left edge of the card. */
+.dy-head{margin-bottom:clamp(24px,min(3vw,4.6vh),52px)}
+.dy-head h2{margin:0}
+.dy-head p{max-width:40em;margin-top:clamp(12px,1.1vw,18px);text-wrap:pretty}
 
 /* The day hangs on one measure: --hour is the height of an hour. It follows the window, so the card fits on a laptop screen. */
 .dy-card{--hour:clamp(33px,5.1vh,46px);--ease:cubic-bezier(.3,.9,.25,1);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,6vw,110px);padding:clamp(26px,min(3.4vw,5vh),64px) clamp(36px,4.2vw,80px);border-radius:clamp(28px,2.8vw,48px);background:#fff}
@@ -52,7 +53,6 @@
 .dy-wait .dy-says,.dy-wait .dy-says *{transition:none}
 .dy-note{margin-top:18px;font-size:15px;line-height:1.5;color:#626a5f}
 
-@media(max-width:980px){.dy-head{grid-template-columns:1fr;gap:18px}}
 @media(max-width:860px){
 .dy-card{--hour:38px;grid-template-columns:minmax(0,1fr);gap:30px;padding:36px}
 .dy-side{display:contents}
