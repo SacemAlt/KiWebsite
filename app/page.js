@@ -155,7 +155,7 @@ export default function Home(){
     <section className="wrap block duo" id="ablauf">
       <div className="portrait"><Image src={consult} alt="" fill sizes="(max-width: 860px) 100vw, 45vw" placeholder="blur"/></div>
       <div>
-        <em>Zusammenarbeit</em><h2>Sie kennen Ihren Betrieb. Wir übernehmen die Technik.</h2>
+        <em>Zusammenarbeit</em><h2>Sie kennen Ihr Unternehmen. Wir übernehmen die Technik.</h2>
         <ol>
           <li><h3>Wir finden den ersten Schritt.</h3><p>Wo tippen Sie Daten doppelt ein? Worauf wartet Ihr Team? Wir gehen einen Arbeitstag mit Ihnen durch und empfehlen den Ablauf, bei dem sich der Einstieg lohnt.</p></li>
           <li><h3>Sie wissen vorab, was es kostet.</h3><p>Wir zeigen, was automatisch laufen kann und wo Sie entscheiden. Im Angebot stehen die einmaligen und die laufenden Kosten.</p></li>
