@@ -1,8 +1,6 @@
 ﻿'use client'
 import {useEffect,useRef,useState} from 'react'
-import Image from 'next/image'
 import {ArrowUpRight,ArrowUp,Play} from 'lucide-react'
-import Cinema from './machine'
 import Flow from './flow'
 import Offer from './offer'
 import Control from './control'
@@ -11,8 +9,7 @@ import Cost from './cost'
 import Day from './day'
 import Steps from './steps'
 import Faq from './faq'
-import Services from './services'
-import consult from './consult.png'
+// Not shown for now, see below: import Services from './services'
 
 function Brand({onClick}){
   return <a className="brand" href="#start" onClick={onClick}>
@@ -111,22 +108,6 @@ function Header(){
   </header>
 }
 
-function Calculator(){
-  const [count,setCount]=useState(12),[minutes,setMinutes]=useState(5)
-  const hours=count*minutes/3
-  return <section id="rechner" className="wrap block">
-    <div><em>Ihre Zeitersparnis</em>
-      <h2>Fünf Minuten pro Auftrag. Was macht das im Monat?</h2>
-      <p>Ihr Team übernimmt Daten von Hand in eine zweite Liste. Wie viel Zeit wäre frei, wenn dieser Schritt wegfiele?</p>
-    </div>
-    <div className="estimate">
-      <div className="reading"><output>{hours.toLocaleString('de-DE',{maximumFractionDigits:1})}</output><span>{hours===1?'Stunde':'Stunden'}<br/>pro Monat</span></div>
-      {[[count,setCount,100,'Vorgänge am Tag'],[minutes,setMinutes,60,'Minuten pro Vorgang']].map(([value,change,max,label])=><label key={label}>{label}<b>{value}</b><input type="range" min="1" max={max} value={value} onChange={e=>change(+e.target.value)}/></label>)}
-      <small>Schätzung für 20 Arbeitstage mit Ihren Angaben.</small>
-    </div>
-  </section>
-}
-
 export default function Home(){
   return <><Header/><main id="start">
     <div className="hero">
@@ -135,7 +116,7 @@ export default function Home(){
           <em>KI-Automatisierung für kleine und mittlere Unternehmen</em>
           <h1><span>Prozesse automatisieren.</span><span>Mehr Kapazität für Wachstum.</span></h1>
           <p>Wir entwickeln individuelle KI-Lösungen, die Ihre Arbeitsabläufe beschleunigen, Kosten senken und Ihre Mitarbeiter entlasten. Von der <span className="keep">KI-Beratung</span> bis zur Integration in Ihre bestehenden Systeme erhalten Sie alles aus einer Hand.</p>
-          <div className="actions"><CTA label="Kostenloses Erstgespräch"/><a className="play" href="#vorfuehrung"><i><Play/></i>Abläufe ansehen</a></div>
+          <div className="actions"><CTA label="Kostenloses Erstgespräch"/><a className="play" href="#arbeitstag"><i><Play/></i>Abläufe ansehen</a></div>
         </div>
         <Flow/>
       </section>
@@ -149,21 +130,7 @@ export default function Home(){
     <Steps/>
     <Faq/>
     <ContactForm/>
-    <Services/>
-    <Cinema/>
-    <Calculator/>
-    <section className="wrap block duo" id="ablauf">
-      <div className="portrait"><Image src={consult} alt="" fill sizes="(max-width: 860px) 100vw, 45vw" placeholder="blur"/></div>
-      <div>
-        <em>Zusammenarbeit</em><h2>Sie kennen Ihr Unternehmen. Wir übernehmen die Technik.</h2>
-        <ol>
-          <li><h3>Wir finden den ersten Schritt.</h3><p>Wo tippen Sie Daten doppelt ein? Worauf wartet Ihr Team? Wir gehen einen Arbeitstag mit Ihnen durch und empfehlen den Ablauf, bei dem sich der Einstieg lohnt.</p></li>
-          <li><h3>Sie wissen vorab, was es kostet.</h3><p>Wir zeigen, was automatisch laufen kann und wo Sie entscheiden. Im Angebot stehen die einmaligen und die laufenden Kosten.</p></li>
-          <li><h3>Wir richten alles ein.</h3><p>Ihr Team testet den Ablauf mit uns. Wir zeigen Ihnen, wie Sie bei Ausnahmen eingreifen. Erst wenn Sie zufrieden sind, starten wir.</p></li>
-        </ol>
-        <CTA label="Über meinen Betrieb sprechen"/>
-      </div>
-    </section>
+    {/* Kept for later, together with its import above: <Services/> */}
     <footer className="wrap"><Brand/><a href="#start">Nach oben <ArrowUp/></a></footer>
   </main></>
 }
