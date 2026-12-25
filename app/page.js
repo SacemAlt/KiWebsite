@@ -10,6 +10,7 @@ import Day from './day'
 import Steps from './steps'
 import Faq from './faq'
 import holdOffscreen from './offscreen'
+import glide from './glide'
 // Not shown for now, see below: import Services from './services'
 
 function Brand({onClick}){
@@ -56,32 +57,29 @@ function Header(){
   const button=useRef(null)
   const close=()=>toggle(false)
   useEffect(()=>{
-    const ends='onscrollend' in window
-    let timer,jumping=false
+    let stop
     const mark=()=>setActive(links.find(([id,,last=id])=>{
       const {top}=document.getElementById(id).getBoundingClientRect(),{bottom}=document.getElementById(last).getBoundingClientRect(),line=innerHeight*.35
       return top<=line&&bottom>line
     })?.[0]??'')
-    const arrive=()=>{jumping=false;mark()}
     const scroll=()=>{
       setSolid(scrollY>8)
-      if(!jumping)return mark()
-      // Older Safari has no scrollend event.
-      if(!ends){clearTimeout(timer);timer=setTimeout(arrive,150)}
+      if(!stop)mark()
     }
     // A jump marks its target at once. The sections it passes on the way stay unmarked.
     const jump=e=>{
-      const id=e.target.closest('a[href^="#"]')?.hash.slice(1)
-      if(!id||e.metaKey||e.ctrlKey||e.shiftKey)return
-      jumping=true;setActive(links.some(([link])=>link===id)?id:'')
+      const hash=e.target.closest('a[href^="#"]')?.hash,id=hash?.slice(1),target=id&&document.getElementById(id)
+      if(!target||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+      e.preventDefault()
+      stop?.()
+      setActive(links.some(([link])=>link===id)?id:'')
+      stop=glide(target,hash,()=>{stop=null;mark()})
     }
     scroll()
     addEventListener('scroll',scroll,{passive:true})
-    addEventListener('scrollend',arrive)
     document.addEventListener('click',jump)
     return ()=>{
-      clearTimeout(timer);removeEventListener('scroll',scroll)
-      removeEventListener('scrollend',arrive)
+      stop?.();removeEventListener('scroll',scroll)
       document.removeEventListener('click',jump)
     }
   },[])
