@@ -167,6 +167,8 @@ export default function Packages(){
     const card=grid.current.children[i],picture=card.querySelector('.pk-stage'),stage=dialog.current.querySelector('.pk-stage')
     stage.style.cssText=`--fit-w:${picture.clientWidth}px;--fit-h:${picture.clientHeight}px;background:${getComputedStyle(picture).backgroundColor}`
     dialog.current.showModal()
+    // The browser would focus the button, and Safari outlines it even after a click. The title is the better start for screen readers too.
+    dialog.current.querySelector('#pk-title').focus({preventScroll:true})
     // Where the sheet has more room than the card, the picture grows.
     const view=picture.querySelector('.pk-view'),{paddingLeft}=getComputedStyle(view)
     stage.style.setProperty('--grow',Math.min(1.25,Math.max(1,(stage.clientWidth-56)/(view.clientWidth-2*parseFloat(paddingLeft)))))
@@ -237,7 +239,7 @@ export default function Packages(){
       <div className="pk-scroll">
         <div className="pk-stage" aria-hidden="true"><div className="pk-same"><more.View/></div></div>
         <div className="pk-info">
-          <h3 id="pk-title">{more.name}</h3>
+          <h3 id="pk-title" tabIndex={-1}>{more.name}</h3>
           <p>{more.text}</p>
           <h4>{more.label??'So läuft es ab'}</h4>
           <ol>{more.steps.map(([title,detail],n)=><li key={title}><i aria-hidden="true">{n+1}</i><span>{title}<small>{detail}</small></span></li>)}</ol>

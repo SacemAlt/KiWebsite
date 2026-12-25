@@ -67,7 +67,7 @@ html:has(.pk-more[open]) :is(body,.bar){padding-right:var(--scrollbar,0px)}
 .pk-moving .pk-stage:before{content:'';position:absolute;inset:-300px;background:inherit}
 .pk-ghost{position:fixed!important;margin:0!important;pointer-events:none;animation:none!important}
 .pk-info{position:relative;padding:clamp(20px,2.4vw,34px) clamp(14px,2vw,28px) 0 0}
-.pk-info h3{padding-right:52px}
+.pk-info h3{padding-right:52px;outline:0}
 .pk-info p{font-size:17px}
 .pk-info h4{margin:24px 0 14px;font-size:17px;font-weight:600;letter-spacing:-.02em}
 .pk-info ol{list-style:none;margin:0;padding:0}
