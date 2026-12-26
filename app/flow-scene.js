@@ -156,13 +156,23 @@ export function studio(renderer){
   return target
 }
 
-export async function createFlow(canvas){
+// Built in small steps. rest() lets the page draw in between and says whether the cube is still wanted.
+export async function createFlow(canvas,rest){
   await document.fonts.load('600 100px "DM Sans Variable"')
   const renderer=new WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'})
   renderer.toneMapping=NeutralToneMapping
   renderer.shadowMap.enabled=true
   renderer.shadowMap.type=PCFShadowMap
-  const scene=new Scene(),environment=studio(renderer),trash=[environment]
+  const trash=[]
+  const dispose=()=>{
+    new Set(trash).forEach(item=>item.dispose())
+    renderer.dispose()
+  }
+  const step=async()=>{if(!await rest()){dispose();throw new Error('Nicht mehr gebraucht')}}
+  await step()
+  const scene=new Scene(),environment=studio(renderer)
+  trash.push(environment)
+  await step()
   scene.environment=environment.texture
   const camera=new PerspectiveCamera(21,1,4,50)
   const keep=x=>{trash.push(x);return x}
@@ -191,6 +201,7 @@ export async function createFlow(canvas){
   const cube=new Group()
   scene.add(cube)
   add(cube,shell(),satin)
+  await step()
   const chamber=shade(new BoxGeometry(CUBE-.3,CUBE-.3,CUBE-.3,1,8,1),.45)
   add(cube,chamber,inside,0,0,0,false)
   // Each opening: a slim steel lip, then a wall lit by the light inside
@@ -200,6 +211,8 @@ export async function createFlow(canvas){
       const at=HALF-depth+(material===steel?.018:-.02)
       add(cube,shade(sleeve(w,h,lip,inner,depth),.3,'z',true),material,x?at:0,x?y:at,0,false).rotation.set(rx,ry,0)
     }
+
+  await step()
 
   // Front: a glass plate with the lettering lit from behind
   const front=new ExtrudeGeometry(rounded(1.8,1.8,.2),{depth:.012,bevelThickness:.012,bevelSize:.012,bevelSegments:4,curveSegments:24})
@@ -220,6 +233,8 @@ export async function createFlow(canvas){
   const sign=(map,z)=>add(cube,new PlaneGeometry(1.8,1.8),new MeshBasicMaterial({map,transparent:true,depthWrite:false}),0,0,HALF+.02+z,false).material
   const aura=sign(paint(1024,1024,(c,w)=>{lettering(c,w,150,'#b6f23a');lettering(c,w,60,'#b6f23a')}),.002)
   const letters=sign(paint(1024,1024,(c,w)=>lettering(c,w,0,'#fff')),.004)
+
+  await step()
 
   // Belt with fine ribs; they travel with the tasks
   const LONG=9
@@ -252,6 +267,8 @@ export async function createFlow(canvas){
   }
   const out=beam([.5,.1,0],[3,-.9,0],.62,4),rise=beam([0,.3,0],[0,3,0],.55,2.6)
 
+  await step()
+
   // Tasks
   const body=shade(new RoundedBoxGeometry(TILE,TILE,DEPTH,9,.12),.86)
   const disc=new RoundedBoxGeometry(.36,.36,.1,9,.05)
@@ -264,7 +281,9 @@ export async function createFlow(canvas){
   round.dispose()
   const clay=new Color('#f3f5f0'),lime=new Color('#cdf46c'),clayInk=new Color('#7b857c'),limeInk=new Color('#1c2a0c')
   const contact=paint(128,64,(c,w,h)=>{c.shadowColor='#000';c.shadowBlur=16;c.shadowOffsetX=500;for(let i=0;i<2;i++)c.fillRect(24-500,24,80,16)})
-  const tasks=icons.map(path=>{
+  const tasks=[]
+  for(const path of icons){
+    await step()
     const group=new Group()
     const skin=new MeshPhysicalMaterial({vertexColors:true,roughness:.36,clearcoat:.5,clearcoatRoughness:.28}),mark=new MeshStandardMaterial({roughness:.4})
     add(group,body,skin)
@@ -276,8 +295,8 @@ export async function createFlow(canvas){
     const under=add(scene,new PlaneGeometry(TILE*1.5,DEPTH*2.6),new MeshBasicMaterial({map:contact,transparent:true,depthWrite:false,opacity:.75}),0,BELT-.008,0,false)
     under.rotation.x=-Math.PI/2
     scene.add(group)
-    return {group,skin,mark,badge,under}
-  })
+    tasks.push({group,skin,mark,badge,under})
+  }
 
   const pointer={x:0,y:0,tx:0,ty:0},dim=new Color('#7fb32b'),hot=new Color('#bdf047')
   function pose(time){
@@ -350,22 +369,31 @@ export async function createFlow(canvas){
     ratio=pace>70?1:ratio-.5;width=0
     return true
   }
+  function aim(){
+    const angle=.6+pointer.x*.06
+    camera.position.set(.95+Math.sin(angle)*18,7.4-pointer.y*.5,Math.cos(angle)*18)
+    camera.lookAt(.95,.45,0)
+  }
+  // The graphics card gets its programs and pictures ahead of the first frame.
+  await step()
+  resize();aim();pose(0)
+  await renderer.compileAsync(scene,camera)
+  for(const map of [aura.map,letters.map,ribs,soft,contact]){
+    await step()
+    renderer.initTexture(map)
+  }
+  await step()
   return {
     point(x,y){pointer.tx=x;pointer.ty=y},
     render(time){
       const ok=adapt()
       resize()
       pointer.x+=(pointer.tx-pointer.x)*.04;pointer.y+=(pointer.ty-pointer.y)*.04
-      const angle=.6+pointer.x*.06
-      camera.position.set(.95+Math.sin(angle)*18,7.4-pointer.y*.5,Math.cos(angle)*18)
-      camera.lookAt(.95,.45,0)
+      aim()
       pose(time)
       renderer.render(scene,camera)
       return ok
     },
-    dispose(){
-      new Set(trash).forEach(item=>item.dispose())
-      renderer.dispose()
-    }
+    dispose
   }
 }

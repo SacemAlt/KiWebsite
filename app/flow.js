@@ -8,7 +8,8 @@ export default function Flow(){
   const [live,go]=useState(false)
   useEffect(()=>{
     const calm=matchMedia('(prefers-reduced-motion: reduce)')
-    let flow,loading=false,frame=0,cancelled=false,visible=true,time=START,last=0
+    let flow,loading=false,frame=0,cancelled=false,visible=false,time=START,last=0
+    let moved=performance.now(),waiting=null,timer=0
     const tick=now=>{
       time+=Math.min(.05,(now-(last||now))/1000);last=now
       if(!flow.render(time)){
@@ -23,28 +24,40 @@ export default function Flow(){
       if(flow&&visible&&!calm.matches)frame=requestAnimationFrame(tick)
     }
     const move=e=>flow?.point(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)
-    const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()})
+    // Building the scene costs time. So it goes on only while the cube is in view and the page stands still.
+    const resume=()=>{
+      clearTimeout(timer)
+      if(waiting&&visible)timer=setTimeout(waiting,Math.max(0,moved+150-performance.now()))
+    }
+    const rest=()=>cancelled?Promise.resolve(false):new Promise(done=>{
+      waiting=()=>{waiting=null;done(!cancelled)}
+      requestAnimationFrame(resume)
+    })
+    const scroll=()=>{moved=performance.now();resume()}
+    const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;resume();sync()})
     async function load(){
       if(loading||calm.matches)return
       loading=true
       try{
+        if(!await rest())return
         const {createFlow}=await import('./flow-scene')
-        if(cancelled)return
-        const scene=await createFlow(canvas.current)
+        if(!await rest())return
+        const scene=await createFlow(canvas.current,rest)
         if(cancelled)return scene.dispose()
         flow=scene
         flow.render(time)
         go(true);sync()
-      }catch(error){console.warn('Animation nicht verfügbar, Standbild bleibt stehen.',error)}
+      }catch(error){if(!cancelled)console.warn('Animation nicht verfügbar, Standbild bleibt stehen.',error)}
     }
     const change=()=>{load();sync()}
     load()
     io.observe(stage.current)
     calm.addEventListener('change',change)
+    addEventListener('scroll',scroll,{passive:true})
     addEventListener('pointermove',move,{passive:true})
     return ()=>{
-      cancelled=true;cancelAnimationFrame(frame);io.disconnect()
-      calm.removeEventListener('change',change);removeEventListener('pointermove',move)
+      cancelled=true;clearTimeout(timer);waiting?.();cancelAnimationFrame(frame);io.disconnect()
+      calm.removeEventListener('change',change);removeEventListener('scroll',scroll);removeEventListener('pointermove',move)
       flow?.dispose()
     }
   },[])
