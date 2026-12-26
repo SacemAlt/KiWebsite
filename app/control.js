@@ -7,7 +7,7 @@ const rules=[
   ['Protokoll über jeden Schritt','Sie können jederzeit nachsehen, was die KI wann erledigt hat.']
 ]
 const checks=[['Bestellung suchen','Bestellung gefunden'],['Garantie prüfen','Garantie gilt noch'],['Lager prüfen','Ersatz auf Lager']]
-const wins=['Kundin glücklich','Zeit gespart','Alles protokolliert']
+const wins=['Kunde glücklich','Zeit gespart','Alles protokolliert']
 const answer='Guten Tag Frau Brandt, das tut uns leid. Wir schicken Ihnen kostenlos eine neue Lampe. Sie kommt am Donnerstag bei Ihnen an.'.split(' ')
 
 const Tick=()=><svg className="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.8l4.6 4.6L19 7.6"/></svg>
@@ -22,7 +22,7 @@ function Reply(){
     io.observe(stage.current)
     return ()=>io.disconnect()
   },[])
-  return <div className={'desk '+state} ref={stage} role="img" aria-label="Beispiel: Eine Kundin meldet eine kaputte Lampe. Die KI findet die Bestellung, prüft Garantie und Lager und schreibt eine Antwort. Verschickt wird sie erst, wenn ein Mensch auf Senden klickt. Die Kundin ist glücklich, Zeit ist gespart und alles ist protokolliert.">
+  return <div className={'desk '+state} ref={stage} role="img" aria-label="Beispiel: Eine Kundin meldet eine kaputte Lampe. Die KI findet die Bestellung, prüft Garantie und Lager und schreibt eine Antwort. Verschickt wird sie erst, wenn ein Mensch auf Senden klickt. Am Ende: Kunde glücklich, Zeit gespart, alles protokolliert.">
     <div className="thread">
       <div className="inbox">
         <span className="face">SB</span>

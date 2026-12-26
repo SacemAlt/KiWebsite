@@ -59,9 +59,9 @@
 .wins>span{display:flex;align-items:center;gap:.75em;padding:.6em .8em;border-radius:1.1em;background:#ffffff8c;font-weight:560}
 .wins .node{background:var(--ink);color:var(--green)}
 
-/* One clock for all parts: every animation takes 16.5 seconds and starts together. Parts only enter;
+/* One clock for all parts: every animation takes 15.15 seconds and starts together. Parts only enter;
    the whole thread steps back at once when the success card takes over. */
-.loop{--clock:16.5s;--spring:cubic-bezier(.2,.9,.25,1)}
+.loop{--clock:15.15s;--spring:cubic-bezier(.2,.9,.25,1)}
 .loop :is(.thread,.inbox,.trail>div,.label>span,.load,.node,.tick path,.answer,.answer p span,.writing,.waiting,.sent,.press,.press>span,.edit,.hand,.hand>svg,.success,.bigtick,.success strong,.wins>span),
 .loop .trail:before,.loop .trail>div:before,.loop .trail>div:after{animation:var(--move) var(--clock) var(--late,0s) var(--spring) infinite both}
 .paused *,.paused .trail:before,.paused .trail>div:before,.paused .trail>div:after{animation-play-state:paused!important}
@@ -69,7 +69,7 @@
 .loop .inbox{--move:mail-in}
 .loop .trail:before{--move:track}
 .loop .trail>div{--move:check-in;--late:calc(var(--i)*.13s)}
-.loop .trail>div :is(.node,.load,.tick path,.label>span),.loop .trail>div:after{--late:calc(var(--i)*1.4s)}
+.loop .trail>div :is(.node,.load,.tick path,.label>span),.loop .trail>div:after{--late:calc(var(--i)*.95s)}
 .loop .trail>div:first-child:before{--move:flow-start}
 .loop .trail>div:after{--move:flow-on}
 .loop .trail .node{--move:node-done}
@@ -95,36 +95,36 @@
 .loop .wins>span{--move:win-in;--late:calc(var(--i)*.32s)}
 .loop .wins .node{--move:win-node}
 .loop .wins .tick path{--move:win-tick}
-@keyframes step-back{0%,71.36%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.4,0,.7,.4)}73.45%,to{opacity:0;transform:scale(.94)}}
-@keyframes mail-in{0%{opacity:0;transform:translateY(1.4em) scale(.97)}4.55%,to{opacity:1;transform:none}}
+@keyframes step-back{0%,68.81%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.4,0,.7,.4)}71.08%,to{opacity:0;transform:scale(.94)}}
+@keyframes mail-in{0%{opacity:0;transform:translateY(1.4em) scale(.97)}4.96%,to{opacity:1;transform:none}}
 /* The checks run one after the other: load, turn green, flow on. From 80% they are reset for the next round,
    unseen, because their delay reaches into its start. */
-@keyframes track{0%,4.55%{transform:scaleY(0);animation-timing-function:cubic-bezier(.45,0,.3,1)}8.79%,to{transform:none}}
-@keyframes check-in{0%,5.15%{opacity:0;transform:scale(.75)}5.58%{opacity:1}8.18%,80%{opacity:1;transform:none}80.1%,to{opacity:0}}
-@keyframes flow-start{0%,8.18%{transform:scaleY(0);animation-timing-function:linear}9.70%,to{transform:none}}
-@keyframes load{0%,9.70%{opacity:.45;transform:none;animation-timing-function:linear}10.30%{opacity:1;transform:rotate(80deg);animation-timing-function:linear}14.42%{opacity:1;transform:rotate(640deg);animation-timing-function:linear}15.03%,80%{opacity:0;transform:rotate(760deg)}80.1%,to{opacity:.45;transform:none}}
-@keyframes node-done{0%,14.85%{background:#e8ebe2;transform:none;animation-timing-function:ease-out}15.76%{background:var(--green);transform:scale(1.14);animation-timing-function:ease-in-out}17.27%,80%{background:var(--green);transform:none}80.1%,to{background:#e8ebe2;transform:none}}
-@keyframes tick-in{0%,15.15%{stroke-dashoffset:1;opacity:0;animation-timing-function:ease-out}15.27%{opacity:1}16.67%,80%{stroke-dashoffset:0;opacity:1}80.1%,to{stroke-dashoffset:1;opacity:0}}
-@keyframes doing{0%,14.55%{opacity:1;animation-timing-function:linear}15.27%,80%{opacity:0}80.1%,to{opacity:1}}
-@keyframes done{0%,15.27%{opacity:0;animation-timing-function:linear}16.36%,80%{opacity:1}80.1%,to{opacity:0}}
-@keyframes flow-on{0%,16.36%{transform:scaleY(0);animation-timing-function:linear}18.18%,80%{transform:none}80.1%,to{transform:scaleY(0)}}
-@keyframes answer-in{0%,35.45%{opacity:0;transform:translateY(1.4em) scale(.97)}40%,to{opacity:1;transform:none}}
-@keyframes word-in{0%,39.09%{opacity:0;filter:blur(4px)}41.82%,to{opacity:1;filter:none}}
-@keyframes writing{0%,37.27%{opacity:0}39.09%{opacity:1}42.73%{opacity:.45}46.36%{opacity:1}50%{opacity:.45}52.73%,53.64%{opacity:1}55.45%,to{opacity:0}}
-@keyframes waiting{0%,54.55%{opacity:0;transform:translateY(.4em)}57.27%,65.45%{opacity:1;transform:none}67.27%,to{opacity:0}}
-@keyframes sent-in{0%,66.36%{opacity:0;transform:translateY(.4em)}69.09%,to{opacity:1;transform:none}}
-@keyframes label-out{0%,65.45%{opacity:1}67.27%,to{opacity:0}}
-@keyframes edit{0%,53.64%{opacity:.4}56.36%,65.45%{opacity:1}68.18%,to{opacity:0}}
-@keyframes press{0%,53.64%{background:#d5dacf;color:#fff;transform:none}56.36%,63.64%{background:var(--ink);color:#fff;transform:none}65%{background:var(--ink);color:#fff;transform:scale(.92)}67.73%,to{background:var(--green);color:#1c2a0c;transform:none}}
-@keyframes hand{0%,56.36%{opacity:0;transform:translate(5em,4em)}57.73%{opacity:1}62.73%,69.09%{opacity:1;transform:none}70.91%,to{opacity:0;transform:none}}
-@keyframes tap{0%,63.64%{transform:none}65%{transform:scale(.82)}67.27%,to{transform:none}}
-@keyframes pop{0%,73.18%{opacity:0;transform:scale(.72)}73.91%{opacity:1}77.73%,95.91%{opacity:1;transform:none}99.09%,to{opacity:0;transform:scale(.94)}}
-@keyframes seal-in{0%,74.55%{transform:scale(0)}78.64%,to{transform:none}}
-@keyframes seal-tick{0%,76.82%{stroke-dashoffset:1}80.45%,to{stroke-dashoffset:0}}
-@keyframes title-in{0%,76.36%{opacity:0;transform:translateY(.4em)}79.55%,to{opacity:1;transform:none}}
-@keyframes win-in{0%,78.64%{opacity:0;transform:translateY(.8em)}81.82%,to{opacity:1;transform:none}}
-@keyframes win-node{0%,78.91%{transform:scale(0)}81.82%,to{transform:none}}
-@keyframes win-tick{0%,80.45%{stroke-dashoffset:1}83.64%,to{stroke-dashoffset:0}}
+@keyframes track{0%,4.96%{transform:scaleY(0);animation-timing-function:cubic-bezier(.45,0,.3,1)}9.57%,to{transform:none}}
+@keyframes check-in{0%,5.61%{opacity:0;transform:scale(.75)}6.08%{opacity:1}8.91%,80%{opacity:1;transform:none}80.1%,to{opacity:0}}
+@keyframes flow-start{0%,8.91%{transform:scaleY(0);animation-timing-function:linear}10.56%,to{transform:none}}
+@keyframes load{0%,10.56%{opacity:.45;transform:none;animation-timing-function:linear}11.01%{opacity:1;transform:rotate(80deg);animation-timing-function:linear}14.05%{opacity:1;transform:rotate(460deg);animation-timing-function:linear}14.5%,80%{opacity:0;transform:rotate(540deg)}80.1%,to{opacity:.45;transform:none}}
+@keyframes node-done{0%,14.37%{background:#e8ebe2;transform:none;animation-timing-function:ease-out}15.04%{background:var(--green);transform:scale(1.14);animation-timing-function:ease-in-out}16.16%,80%{background:var(--green);transform:none}80.1%,to{background:#e8ebe2;transform:none}}
+@keyframes tick-in{0%,14.59%{stroke-dashoffset:1;opacity:0;animation-timing-function:ease-out}14.68%{opacity:1}15.71%,80%{stroke-dashoffset:0;opacity:1}80.1%,to{stroke-dashoffset:1;opacity:0}}
+@keyframes doing{0%,14.15%{opacity:1;animation-timing-function:linear}14.68%,80%{opacity:0}80.1%,to{opacity:1}}
+@keyframes done{0%,14.68%{opacity:0;animation-timing-function:linear}15.49%,80%{opacity:1}80.1%,to{opacity:0}}
+@keyframes flow-on{0%,15.49%{transform:scaleY(0);animation-timing-function:linear}16.83%,80%{transform:none}80.1%,to{transform:scaleY(0)}}
+@keyframes answer-in{0%,29.7%{opacity:0;transform:translateY(1.4em) scale(.97)}34.65%,to{opacity:1;transform:none}}
+@keyframes word-in{0%,33.66%{opacity:0;filter:blur(4px)}36.64%,to{opacity:1;filter:none}}
+@keyframes writing{0%,31.68%{opacity:0}33.66%{opacity:1}37.63%{opacity:.45}41.58%{opacity:1}45.54%{opacity:.45}48.52%,49.51%{opacity:1}51.48%,to{opacity:0}}
+@keyframes waiting{0%,50.5%{opacity:0;transform:translateY(.4em)}53.46%,62.37%{opacity:1;transform:none}64.35%,to{opacity:0}}
+@keyframes sent-in{0%,63.36%{opacity:0;transform:translateY(.4em)}66.34%,to{opacity:1;transform:none}}
+@keyframes label-out{0%,62.37%{opacity:1}64.35%,to{opacity:0}}
+@keyframes edit{0%,49.51%{opacity:.4}52.47%,62.37%{opacity:1}65.34%,to{opacity:0}}
+@keyframes press{0%,49.51%{background:#d5dacf;color:#fff;transform:none}52.47%,60.4%{background:var(--ink);color:#fff;transform:none}61.88%{background:var(--ink);color:#fff;transform:scale(.92)}64.85%,to{background:var(--green);color:#1c2a0c;transform:none}}
+@keyframes hand{0%,52.47%{opacity:0;transform:translate(5em,4em)}53.96%{opacity:1}59.41%,66.34%{opacity:1;transform:none}68.32%,to{opacity:0;transform:none}}
+@keyframes tap{0%,60.4%{transform:none}61.88%{transform:scale(.82)}64.35%,to{transform:none}}
+@keyframes pop{0%,70.79%{opacity:0;transform:scale(.72)}71.59%{opacity:1}75.75%,95.55%{opacity:1;transform:none}99.01%,to{opacity:0;transform:scale(.94)}}
+@keyframes seal-in{0%,72.28%{transform:scale(0)}76.74%,to{transform:none}}
+@keyframes seal-tick{0%,74.75%{stroke-dashoffset:1}78.71%,to{stroke-dashoffset:0}}
+@keyframes title-in{0%,74.25%{opacity:0;transform:translateY(.4em)}77.73%,to{opacity:1;transform:none}}
+@keyframes win-in{0%,76.74%{opacity:0;transform:translateY(.8em)}80.2%,to{opacity:1;transform:none}}
+@keyframes win-node{0%,77.03%{transform:scale(0)}80.2%,to{transform:none}}
+@keyframes win-tick{0%,78.71%{stroke-dashoffset:1}82.18%,to{stroke-dashoffset:0}}
 @media(max-width:980px){
 .sheetcard{grid-template-columns:1fr;gap:44px}
 .desk{width:min(100%,560px);margin-inline:auto}

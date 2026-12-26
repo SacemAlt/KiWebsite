@@ -9,11 +9,16 @@
 .pk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .pk-card{position:relative;display:flex;flex-direction:column;padding:12px;border-radius:24px;background:#fff;transition:box-shadow .25s}
 .pk-text{display:flex;flex-direction:column;flex:1;padding:clamp(20px,1.8vw,30px) clamp(12px,1.4vw,24px) clamp(12px,1.2vw,20px)}
-#pakete .pk-card h3,.pk-info h3{margin:0;font-size:clamp(25px,2vw,34px);line-height:1.12}
-.pk-text p,.pk-info p{margin-top:13px;font-size:clamp(16px,1.18vw,20px);line-height:1.5;color:#474e46;text-wrap:pretty}
+#pakete .pk-card h3,.pk-info h3{margin:0;line-height:1.12}
+.pk-info h3{font-size:clamp(25px,2vw,34px)}
+.pk-text p,.pk-info p{margin-top:13px;line-height:1.5;color:#474e46;text-wrap:pretty}
+/* In the overview everything is a little smaller than in the sheet. */
+#pakete .pk-card h3,#pakete .pk-ask h3{font-size:clamp(22px,1.7vw,29px)}
+.pk-text p,.pk-ask p{font-size:clamp(15px,1.06vw,18px)}
 .pk-text .pk-fit{margin-bottom:22px;font-weight:600;color:var(--ink)}
 .pk-act{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-top:auto}
 .pk-act button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;font-size:17px;font-weight:580;letter-spacing:-.02em;white-space:nowrap}
+.pk-text .pk-act button{font-size:16px}
 .pk-act svg{flex:none;width:19px;height:19px;stroke-width:2.4}
 .pk-pick{position:relative;z-index:1;padding:0 24px 0 18px;border-radius:26px;box-shadow:inset 0 0 0 1.5px #c3cabc}
 .pk-pick:focus-visible{border-radius:26px}
@@ -31,8 +36,8 @@
 }
 /* Fills the last row next to the last card. */
 .pk-ask{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(24px,2.7vw,48px);border-radius:24px;box-shadow:inset 0 0 0 1px #dde1d7}
-#pakete .pk-ask h3{margin:0;max-width:11em;font-size:clamp(25px,2vw,34px);line-height:1.12;text-wrap:balance}
-.pk-ask p{max-width:26em;margin:13px 0 24px;font-size:clamp(16px,1.18vw,20px);line-height:1.5;color:#474e46;text-wrap:pretty}
+#pakete .pk-ask h3{margin:0;max-width:11em;line-height:1.12;text-wrap:balance}
+.pk-ask p{max-width:26em;margin:13px 0 24px;line-height:1.5;color:#474e46;text-wrap:pretty}
 .pk-ask .btn{gap:12px}
 
 /* The selection stays next to the cards while scrolling. */
@@ -226,8 +231,8 @@ html:has(.pk-more[open]) :is(body,.bar){padding-right:var(--scrollbar,0px)}
 @keyframes pk-talk{to{transform:scaleY(.35)}}
 
 @media(min-width:1101px){.pk-bar{display:none}}
-@media(min-width:1101px) and (max-width:1300px){.pk-act{flex-wrap:nowrap;gap:12px}.pk-act button{gap:6px;font-size:16px}.pk-pick{padding:0 17px 0 13px}.pk-act .pk-open{gap:2px}}
-@media(min-width:1820px){.pk-ask{grid-column:span 2}#pakete .pk-card h3{font-size:clamp(28px,1.55vw,34px)}.pk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pk-card:nth-child(n) .pk-stage{background:#e8f2d2}.pk-card:nth-child(even) .pk-stage{background:#e9ece4}}
+@media(min-width:1101px) and (max-width:1300px){.pk-act{flex-wrap:nowrap;gap:12px}.pk-act button{gap:6px;font-size:16px}.pk-text .pk-act button{font-size:15px}.pk-pick{padding:0 17px 0 13px}.pk-act .pk-open{gap:2px}}
+@media(min-width:1820px){.pk-ask{grid-column:span 2}#pakete .pk-card h3{font-size:clamp(24px,1.33vw,29px)}.pk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pk-card:nth-child(n) .pk-stage{background:#e8f2d2}.pk-card:nth-child(even) .pk-stage{background:#e9ece4}}
 @media(max-width:1100px){.pk-side{display:none}.pk-shop{grid-template-columns:minmax(0,1fr)}.pk-grid{gap:16px}}
 @media(max-width:640px){
 .pk-grid{grid-template-columns:minmax(0,1fr);gap:14px}
@@ -245,6 +250,7 @@ html:has(.pk-more[open]) :is(body,.bar){padding-right:var(--scrollbar,0px)}
 .pk-text .pk-fit{margin-bottom:16px}
 .pk-act{flex-wrap:nowrap;justify-content:space-between;gap:10px}
 .pk-act button{gap:7px;font-size:min(16px,4.2vw)}
+.pk-text .pk-act button{font-size:min(15px,4vw)}
 .pk-pick{padding:0 18px 0 14px}
 .pk-act .pk-open{gap:2px}
 .pk-bar{bottom:10px;padding:8px 8px 8px 20px}
